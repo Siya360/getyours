@@ -3787,21 +3787,57 @@ cart-drawer .drawer__close:focus-visible,
 }
 
 #MainContent[data-template='cart'] .cart__items {
-  overflow: hidden;
-  padding: 0 2.4rem;
-  border: 0.1rem solid var(--gy-border);
-  border-radius: var(--gy-radius);
-  background: var(--gy-surface);
-  box-shadow: 0 0.4rem 1.6rem rgba(6, 58, 102, 0.05);
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 #MainContent[data-template='cart'] .cart-items {
   table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0 1.6rem;
+  margin-block: -1.6rem;
 }
 
 #MainContent[data-template='cart'] .cart-items th,
 #MainContent[data-template='cart'] .cart-items td {
   vertical-align: middle;
+}
+
+#MainContent[data-template='cart'] .cart-items thead {
+  display: none;
+}
+
+#MainContent[data-template='cart'] .cart-item {
+  filter: drop-shadow(0 0.4rem 0.8rem rgba(6, 58, 102, 0.04));
+}
+
+#MainContent[data-template='cart'] .cart-item > td {
+  padding-block: 1.6rem;
+  border-block: 0.1rem solid var(--gy-border);
+  background: var(--gy-surface);
+}
+
+#MainContent[data-template='cart'] .cart-item > td:first-child {
+  padding-left: 1.6rem;
+  border-left: 0.1rem solid var(--gy-border);
+  border-radius: var(--gy-radius) 0 0 var(--gy-radius);
+}
+
+#MainContent[data-template='cart'] .cart-item > td:last-child {
+  padding-right: 1.6rem;
+  border-right: 0.1rem solid var(--gy-border);
+  border-radius: 0 var(--gy-radius) var(--gy-radius) 0;
+}
+
+#MainContent[data-template='cart'] .cart-item > td + td {
+  padding-left: 1.6rem;
+}
+
+#MainContent[data-template='cart'] .cart-item .cart-item__quantity {
+  padding-left: 1.6rem;
 }
 
 #MainContent[data-template='cart'] .cart-items th:last-child,
@@ -3863,18 +3899,6 @@ cart-drawer .drawer__close:focus-visible,
 
 #MainContent[data-template='cart'] cart-remove-button .button:hover {
   color: var(--gy-error);
-}
-
-#MainContent[data-template='cart'] .cart-items thead {
-  border-bottom: 0.1rem solid var(--gy-border);
-}
-
-#MainContent[data-template='cart'] .cart-item {
-  border-bottom: 0.1rem solid var(--gy-border);
-}
-
-#MainContent[data-template='cart'] .cart-item:last-child {
-  border-bottom: 0;
 }
 
 #MainContent[data-template='cart'] .cart__warnings {
@@ -4030,18 +4054,71 @@ cart-drawer .drawer__close:focus-visible,
     gap: 1.2rem;
   }
 
-  #MainContent[data-template='cart'] .cart__items {
-    padding-inline: 1.6rem;
-  }
-
   #MainContent[data-template='cart'] .cart-items {
+    display: block;
     table-layout: auto;
+    margin-block: 0;
   }
 
   #MainContent[data-template='cart'] .cart-items th:last-child,
   #MainContent[data-template='cart'] .cart-item__totals {
     width: auto;
     min-width: 0;
+  }
+
+  #MainContent[data-template='cart'] .cart-items tbody {
+    display: grid;
+    gap: 1.2rem;
+  }
+
+  #MainContent[data-template='cart'] .cart-item {
+    display: grid;
+    grid-template-columns: 8rem minmax(0, 1fr) auto;
+    grid-template-areas:
+      'media details details'
+      'quantity quantity totals';
+    gap: 1.4rem;
+    margin: 0;
+    padding: 1.6rem;
+    border: 0.1rem solid var(--gy-border);
+    border-radius: var(--gy-radius);
+    background: var(--gy-surface);
+    box-shadow: 0 0.4rem 0.8rem rgba(6, 58, 102, 0.04);
+    filter: none;
+  }
+
+  #MainContent[data-template='cart'] .cart-item > td,
+  #MainContent[data-template='cart'] .cart-item > td:first-child,
+  #MainContent[data-template='cart'] .cart-item > td:last-child,
+  #MainContent[data-template='cart'] .cart-item > td + td,
+  #MainContent[data-template='cart'] .cart-item .cart-item__quantity {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  #MainContent[data-template='cart'] .cart-item__media {
+    grid-area: media;
+  }
+
+  #MainContent[data-template='cart'] .cart-item__details {
+    grid-area: details;
+    min-width: 0;
+  }
+
+  #MainContent[data-template='cart'] .cart-item__quantity {
+    grid-area: quantity;
+    min-width: 0;
+  }
+
+  #MainContent[data-template='cart'] .cart-item__totals {
+    grid-area: totals;
+    align-self: center;
+  }
+
+  #MainContent[data-template='cart'] .cart-item__quantity-wrapper {
+    flex-wrap: wrap;
   }
 
   #MainContent[data-template='cart'] .cart-item__image {
