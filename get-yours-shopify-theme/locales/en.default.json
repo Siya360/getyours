@@ -36,6 +36,8 @@
       "previous": "Previous page"
     },
     "search": {
+      "breadcrumb_label": "Breadcrumb",
+      "home": "Home",
       "search": "Search",
       "reset": "Clear search term"
     },
@@ -219,7 +221,8 @@
   "templates": {
     "search": {
       "no_results": "No results found for “{{ terms }}”. Check the spelling or use a different word or phrase.",
-      "no_results_heading": "No results found",
+      "no_results_heading": "No products found",
+      "no_results_for_term": "We couldn't find products matching “{{ terms }}”. Try another search or browse all products.",
       "no_results_help": "Try a simpler search, or browse practical finds for home, desk, travel and daily routines.",
       "browse_all_products": "Browse all products",
       "page": "Page",
@@ -320,6 +323,10 @@
       "previous_related": "Previous related products",
       "related_carousel": "Related products",
       "returns": "Returns"
+    },
+    "gy_content_page": {
+      "breadcrumb_label": "Breadcrumb",
+      "home": "Home"
     },
     "gy_collection": {
       "active_filters": "Active filters",
