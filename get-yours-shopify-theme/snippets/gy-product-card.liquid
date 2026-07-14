@@ -1,15 +1,33 @@
 {% doc %}
-  Renders a Get Yours product card for homepage merchandising.
+  Renders a Get Yours product card for homepage and catalogue merchandising.
 
   @param {product} [product] - Product to render.
   @param {string} [section_id] - Parent section ID.
   @param {boolean} [show_availability] - Show Shopify availability state.
   @param {boolean} [show_quick_add] - Show a functional product action.
   @param {number} [placeholder_index] - Placeholder image index.
+  @param {string} [context] - Rendering context: homepage or collection.
+  @param {string} [layout] - Card layout: grid or list.
+  @param {boolean} [lazy_load] - Lazy-load the product image when true.
 
   @example
   {% render 'gy-product-card', product: product, section_id: section.id, show_availability: true, show_quick_add: true %}
 {% enddoc %}
+
+{%- liquid
+  assign card_context = context | default: 'homepage'
+  assign card_layout = layout | default: 'grid'
+  assign image_loading = 'lazy'
+  assign image_sizes = '(min-width: 990px) calc((100vw - 160px) / 4), (min-width: 750px) calc((100vw - 96px) / 2), calc((100vw - 48px) / 2)'
+
+  if lazy_load == false
+    assign image_loading = 'eager'
+  endif
+
+  if card_context == 'collection'
+    assign image_sizes = '(min-width: 1200px) calc((100vw - 440px) / 3), (min-width: 750px) calc((100vw - 112px) / 2), calc((100vw - 64px) / 2)'
+  endif
+-%}
 
 {%- if product != blank -%}
   {%- liquid
@@ -37,7 +55,7 @@
     assign product_form_id = 'GyQuickAdd-' | append: section_id | append: '-' | append: product.id
   -%}
 
-  <article class="gy-product-card">
+  <article class="gy-product-card gy-product-card--{{ card_context | handle }} gy-product-card--{{ card_layout | handle }}">
     <div class="gy-product-card__media">
       {%- if is_sale -%}
         <span class="gy-product-card__badge">{{ 'products.product.on_sale' | t }}</span>
@@ -53,8 +71,8 @@
             | image_tag:
               class: 'gy-product-card__image motion-reduce',
               widths: '180, 280, 360, 540, 720',
-              sizes: '(min-width: 990px) calc((100vw - 160px) / 4), (min-width: 750px) calc((100vw - 96px) / 2), calc((100vw - 48px) / 2)',
-              loading: 'lazy'
+              sizes: image_sizes,
+              loading: image_loading
           }}
         {%- else -%}
           {{ 'product-apparel-1' | placeholder_svg_tag: 'gy-product-card__placeholder' }}
@@ -131,7 +149,7 @@
   </article>
 {%- else -%}
   {%- assign placeholder_name = 'product-apparel-' | append: placeholder_index | default: 'product-apparel-1' -%}
-  <article class="gy-product-card gy-product-card--placeholder">
+  <article class="gy-product-card gy-product-card--{{ card_context | handle }} gy-product-card--{{ card_layout | handle }} gy-product-card--placeholder">
     <div class="gy-product-card__media">{{ placeholder_name | placeholder_svg_tag: 'gy-product-card__placeholder' }}</div>
     <div class="gy-product-card__content">
       <h3 class="gy-product-card__title">{{ 'onboarding.product_title' | t }}</h3>
