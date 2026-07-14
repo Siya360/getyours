@@ -273,6 +273,10 @@ class FacetFiltersForm extends HTMLElement {
       document.querySelector(selector).innerHTML = html.querySelector(selector).innerHTML;
     });
 
+    const sidebarClear = document.querySelector('[data-gy-sidebar-clear]');
+    const updatedSidebarClear = html.querySelector('[data-gy-sidebar-clear]');
+    if (sidebarClear && updatedSidebarClear) sidebarClear.replaceWith(updatedSidebarClear);
+
     document.getElementById('FacetFiltersFormMobile').closest('menu-drawer').bindEvents();
   }
 

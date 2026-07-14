@@ -310,13 +310,20 @@
       "in_stock": "In stock"
     },
     "gy_collection": {
+      "active_filters": "Active filters",
       "all_collections": "Browse all collections",
       "breadcrumb_label": "Breadcrumb",
+      "category": "Category",
+      "category_navigation": "Collection categories",
       "categories": "Categories",
       "clear_filters": "Clear filters",
       "current_page_label": "Current page, page {{ page }}",
       "filters": "Filters",
+      "grid_view": "Grid view",
+      "grid_view_selected": "Grid view selected",
       "home": "Home",
+      "list_view": "List view",
+      "list_view_selected": "List view selected",
       "next_page": "Next page",
       "no_filter_results": "No products match these filters",
       "no_filter_results_text": "Try removing one or more filters to see more products.",
@@ -325,7 +332,8 @@
       "page_label": "Page {{ page }}",
       "pagination_label": "Collection pagination",
       "previous_page": "Previous page",
-      "showing_products": "Showing {{ first }}–{{ last }} of {{ total }} products"
+      "showing_products": "Showing {{ first }}–{{ last }} of {{ total }} products",
+      "view_options": "Product view options"
     },
     "cart": {
       "title": "Your cart",

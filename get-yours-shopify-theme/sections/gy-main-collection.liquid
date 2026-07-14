@@ -1,6 +1,9 @@
 {%- if section.settings.show_quick_add -%}
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
 {%- endif -%}
+{{ 'component-facets.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'gy-collection.js' | asset_url }}" defer="defer"></script>
 
 <collection-component
   view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"
@@ -25,6 +28,22 @@
             assign visible_start = 0
             assign visible_end = 0
           endif
+
+          assign active_filter_count = 0
+          assign current_sort = collection.sort_by | default: collection.default_sort_by
+          assign clear_filters_url = collection.url
+          if current_sort != collection.default_sort_by
+            assign encoded_sort = current_sort | url_encode
+            assign clear_filters_url = clear_filters_url | append: '?sort_by=' | append: encoded_sort
+          endif
+          for filter in collection.filters
+            assign active_filter_count = active_filter_count | plus: filter.active_values.size
+            if filter.type == 'price_range'
+              if filter.min_value.value != null or filter.max_value.value != null
+                assign active_filter_count = active_filter_count | plus: 1
+              endif
+            endif
+          endfor
         -%}
 
         <div class="gy-collection-layout">
@@ -32,7 +51,28 @@
             <div class="gy-collection-sidebar__card">
               <div class="gy-collection-sidebar__header">
                 <h2 id="GyCollectionFiltersTitle">{{ 'sections.gy_collection.filters' | t }}</h2>
+                <facet-remove data-gy-sidebar-clear{% if active_filter_count == 0 %} hidden{% endif %}>
+                  <a class="gy-collection-sidebar__clear focus-inset" href="{{ clear_filters_url }}">{{ 'products.facets.clear_all' | t }}</a>
+                </facet-remove>
               </div>
+              {% render 'gy-collection-categories',
+                menu: section.settings.category_navigation_menu,
+                collection: collection,
+                modifier: 'desktop'
+              %}
+              {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+                {% render 'facets',
+                  results: collection,
+                  enable_filtering: section.settings.enable_filtering,
+                  enable_sorting: false,
+                  filter_type: 'vertical',
+                  paginate: paginate,
+                  tablet_drawer: true,
+                  category_menu: section.settings.category_navigation_menu,
+                  current_collection: collection,
+                  hide_product_count: true
+                %}
+              {%- endif -%}
             </div>
           </aside>
 
@@ -40,17 +80,15 @@
             <div class="collection gy-collection-results">
               <div class="loading-overlay gradient"></div>
 
-              <div class="gy-collection-toolbar">
-                <p
-                  class="gy-collection-toolbar__count"
-                  id="ProductCount"
-                  role="status"
-                  data-product-count="{{ collection.products_count }}"
-                  data-total-count="{{ collection.all_products_count }}"
-                >
-                  {{- 'sections.gy_collection.showing_products' | t: first: visible_start, last: visible_end, total: paginate.items -}}
-                </p>
-              </div>
+              {% render 'gy-collection-toolbar',
+                results: collection,
+                section: section,
+                first: visible_start,
+                last: visible_end,
+                total: paginate.items
+              %}
+
+              {% render 'gy-active-filters', results: collection %}
 
               {%- if collection.products.size > 0 -%}
                 <ul
@@ -60,9 +98,10 @@
                   data-collection-view="grid"
                   role="list"
                 >
+                  {%- assign eager_product_limit = section.settings.columns_desktop | plus: 0 -%}
                   {%- for product in collection.products -%}
                     {%- assign lazy_load = true -%}
-                    {%- if forloop.index <= section.settings.columns_desktop -%}
+                    {%- if forloop.index <= eager_product_limit -%}
                       {%- assign lazy_load = false -%}
                     {%- endif -%}
                     <li>
@@ -85,7 +124,7 @@
                   {%- if collection.all_products_count > 0 -%}
                     <h2>{{ 'sections.gy_collection.no_filter_results' | t }}</h2>
                     <p>{{ 'sections.gy_collection.no_filter_results_text' | t }}</p>
-                    <a class="button button--primary" href="{{ collection.url }}">{{ 'sections.gy_collection.clear_filters' | t }}</a>
+                    <a class="button button--primary" href="{{ clear_filters_url }}">{{ 'sections.gy_collection.clear_filters' | t }}</a>
                   {%- else -%}
                     <h2>{{ 'sections.gy_collection.no_products' | t }}</h2>
                     <p>{{ 'sections.gy_collection.no_products_text' | t }}</p>
