@@ -1452,6 +1452,17 @@
         "default": 770
       },
       {
+        "type": "checkbox",
+        "id": "show_cart_recommendations",
+        "label": "Show cart recommendations",
+        "default": true
+      },
+      {
+        "type": "collection",
+        "id": "cart_recommendation_collection",
+        "label": "Cart recommendation fallback collection"
+      },
+      {
         "type": "header",
         "content": "t:settings_schema.cart.settings.cart_drawer.header"
       },

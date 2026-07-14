@@ -128,12 +128,46 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
           console.error(e);
         });
     } else {
-      return fetch(`${routes.cart_url}?section_id=main-cart-items`)
-        .then((response) => response.text())
-        .then((responseText) => {
-          const html = new DOMParser().parseFromString(responseText, 'text/html');
-          const sourceQty = html.querySelector('cart-items');
-          this.innerHTML = sourceQty.innerHTML;
+      const pageSections = [
+        {
+          id: 'main-cart-items',
+          section: document.getElementById('main-cart-items')?.dataset.id,
+          selector: 'cart-items',
+          target: this,
+        },
+        {
+          id: 'main-cart-footer',
+          section: document.getElementById('main-cart-footer')?.dataset.id,
+          selector: '#main-cart-footer',
+          target: document.getElementById('main-cart-footer'),
+        },
+        {
+          id: 'gy-cart-recommendations',
+          section: document.getElementById('gy-cart-recommendations')?.dataset.id,
+          selector: '#gy-cart-recommendations',
+          target: document.getElementById('gy-cart-recommendations'),
+          replace: true,
+        },
+      ].filter((entry) => entry.section && entry.target);
+
+      const sectionIds = pageSections.map((entry) => entry.section).join(',');
+
+      return fetch(`${routes.cart_url}?sections=${encodeURIComponent(sectionIds)}`)
+        .then((response) => response.json())
+        .then((renderedSections) => {
+          pageSections.forEach((entry) => {
+            const html = new DOMParser().parseFromString(renderedSections[entry.section], 'text/html');
+            const source = html.querySelector(entry.selector);
+            if (!source) return;
+
+            if (entry.replace) {
+              entry.target.replaceWith(source);
+              return;
+            }
+
+            entry.target.innerHTML = source.innerHTML;
+            entry.target.className = source.className;
+          });
         })
         .catch((e) => {
           console.error(e);
@@ -142,7 +176,7 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
   }
 
   getSectionsToRender() {
-    return [
+    const sections = [
       {
         id: 'main-cart-items',
         section: document.getElementById('main-cart-items').dataset.id,
@@ -164,6 +198,18 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
         selector: '.js-contents',
       },
     ];
+
+    const cartRecommendations = document.getElementById('gy-cart-recommendations');
+    if (cartRecommendations?.dataset.id) {
+      sections.push({
+        id: 'gy-cart-recommendations',
+        section: cartRecommendations.dataset.id,
+        selector: '#gy-cart-recommendations',
+        replace: true,
+      });
+    }
+
+    return sections;
   }
 
   updateQuantity(line, quantity, event, name, variantId) {
@@ -221,9 +267,17 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
           if (cartDrawerWrapper) cartDrawerWrapper.classList.toggle('is-empty', parsedState.item_count === 0);
 
           sectionsToRender.forEach((section) => {
+            const target = document.getElementById(section.id);
+            if (!target) return;
+
+            if (section.replace) {
+              const replacement = this.getSectionDOM(parsedState.sections[section.section], section.selector);
+              if (replacement) target.replaceWith(replacement);
+              return;
+            }
+
             const elementToReplace =
-              document.getElementById(section.id).querySelector(section.selector) ||
-              document.getElementById(section.id);
+              target.querySelector(section.selector) || target;
             elementToReplace.innerHTML = this.getSectionInnerHTML(
               parsedState.sections[section.section],
               section.selector
@@ -319,6 +373,10 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
 
   getSectionInnerHTML(html, selector) {
     return new DOMParser().parseFromString(html, 'text/html').querySelector(selector).innerHTML;
+  }
+
+  getSectionDOM(html, selector) {
+    return new DOMParser().parseFromString(html, 'text/html').querySelector(selector);
   }
 
   enableLoading(line) {

@@ -176,6 +176,8 @@
       "show_cart_note": false,
       "enable_free_shipping_progress": true,
       "free_shipping_threshold": 770,
+      "show_cart_recommendations": true,
+      "cart_recommendation_collection": "",
       "cart_drawer_collection": "",
       "cart_color_scheme": "scheme-1",
       "sections": {

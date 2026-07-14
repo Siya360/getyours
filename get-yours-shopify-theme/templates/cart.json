@@ -31,10 +31,17 @@
         "subtotal",
         "buttons"
       ]
+    },
+    "cart-recommendations": {
+      "type": "gy-cart-recommendations",
+      "settings": {
+        "heading": "You May Also Like"
+      }
     }
   },
   "order": [
     "cart-items",
-    "cart-footer"
+    "cart-footer",
+    "cart-recommendations"
   ]
 }
