@@ -287,6 +287,36 @@
   border-radius: var(--gy-radius);
 }
 
+.gy-header-search .predictive-search__item,
+.gy-header-search .predictive-search__item-heading {
+  color: var(--gy-text);
+  text-decoration: none;
+}
+
+.gy-header-search .predictive-search__list-item:hover .predictive-search__item,
+.gy-header-search .predictive-search__list-item[aria-selected='true'] .predictive-search__item,
+.gy-header-search .predictive-search__item:hover,
+.gy-header-search .predictive-search__item:focus-visible,
+.gy-header-search .predictive-search__item[aria-selected='true'] {
+  color: var(--gy-blue);
+  background: var(--gy-blue-soft);
+  text-decoration: none;
+}
+
+.gy-header-search .predictive-search__list-item:hover .predictive-search__item-heading,
+.gy-header-search .predictive-search__list-item[aria-selected='true'] .predictive-search__item-heading,
+.gy-header-search .predictive-search__item:hover .predictive-search__item-heading,
+.gy-header-search .predictive-search__item:focus-visible .predictive-search__item-heading,
+.gy-header-search .predictive-search__item[aria-selected='true'] .predictive-search__item-heading {
+  color: inherit;
+  text-decoration: none;
+}
+
+.gy-header-search .predictive-search__item:focus-visible {
+  outline: 0.2rem solid var(--gy-blue);
+  outline-offset: -0.2rem;
+}
+
 .header__icon:hover,
 .header__icon:hover .icon,
 .gy-header .header__menu-item:hover span,
@@ -2415,6 +2445,31 @@ collection-component .product-grid {
 
 .gy-collection-sort {
   position: relative;
+}
+
+.gy-collection-sort > summary {
+  list-style: none;
+}
+
+.gy-collection-sort > summary::marker {
+  content: '';
+}
+
+.gy-collection-sort > summary::-webkit-details-marker {
+  display: none;
+}
+
+.gy-collection-sort > summary > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.gy-collection-sort > summary .svg-wrapper {
+  flex: 0 0 auto;
+  margin-inline-start: auto;
+  transition: transform var(--duration-short) ease;
 }
 
 .gy-collection-sort[open] > summary {
