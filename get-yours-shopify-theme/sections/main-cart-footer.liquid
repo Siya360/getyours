@@ -38,12 +38,17 @@
       {%- endif -%}
 
       <div class="cart__blocks">
+        <h2 class="gy-cart-summary__heading">{{ 'sections.cart.order_summary' | t }}</h2>
         {% for block in section.blocks %}
           {%- case block.type -%}
             {%- when '@app' -%}
               {% render block %}
             {%- when 'subtotal' -%}
               <div class="js-contents" {{ block.shopify_attributes }}>
+                <div class="gy-cart-summary__row">
+                  <span>{{ 'sections.cart.subtotal_with_count' | t: count: cart.item_count }}</span>
+                  <strong>{{ cart.items_subtotal_price | money_with_currency }}</strong>
+                </div>
                 <div>
                   {%- if cart.cart_level_discount_applications.size > 0 -%}
                     <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
@@ -62,6 +67,8 @@
                   <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
                   <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
                 </div>
+
+                {% render 'gy-free-shipping-progress' %}
 
                 <small class="tax-note caption-large rte">
                   {%- if cart.duties_included and cart.taxes_included -%}
@@ -102,6 +109,8 @@
                     {%- endif -%}
                   {%- endif -%}
                 </small>
+
+                <p class="gy-cart-summary__discount-note">{{ 'sections.cart.discount_at_checkout' | t }}</p>
 
                 {% render 'gy-cart-reassurance' %}
               </div>

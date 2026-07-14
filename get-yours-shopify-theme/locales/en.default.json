@@ -348,7 +348,9 @@
       "view_options": "Product view options"
     },
     "cart": {
+      "breadcrumb": "Cart breadcrumb",
       "title": "Your cart",
+      "home": "Home",
       "caption": "Cart items",
       "remove_title": "Remove {{ title }}",
       "estimated_total": "Estimated total",
@@ -358,11 +360,20 @@
       "close_cart": "Close cart",
       "empty": "Your cart is empty",
       "empty_text": "Discover practical everyday finds for your home, desk and lifestyle.",
+      "discount_at_checkout": "Discount codes can be applied at checkout.",
+      "free_shipping_caveat": "Eligibility is confirmed at checkout.",
+      "free_shipping_progress": "Free standard shipping progress",
+      "free_shipping_reached": "You've reached the free standard shipping threshold.",
+      "free_shipping_remaining": "You're {{ amount }} away from free standard shipping.",
       "item_count": {
         "one": "{{ count }} item",
         "other": "{{ count }} items"
       },
       "start_shopping": "Start shopping",
+      "order_summary": "Order summary",
+      "shipping_tax_note": "Shipping and any applicable taxes are calculated at checkout.",
+      "shipping_reassurance": "Delivery estimates and available methods are confirmed at checkout.",
+      "subtotal_with_count": "Subtotal ({{ count }} items)",
       "view_cart": "View cart",
       "free_shipping_reassurance": "Free standard shipping on orders of R770 or more.",
       "support_reassurance": "Need a hand before checkout? Our support team is here to help.",

@@ -30,17 +30,35 @@
   view-event-payload="{{ cart | standard_event_data: 'view', context: 'page' | escape }}"
 >
   <div class="page-width">
+    <nav class="gy-cart-breadcrumb" aria-label="{{ 'sections.cart.breadcrumb' | t }}">
+      <a href="{{ routes.root_url }}">{{ 'sections.cart.home' | t }}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{{ 'sections.cart.title' | t }}</span>
+    </nav>
     <div class="title-wrapper-with-link">
-      <h1 class="title title--primary">{{ 'sections.cart.title' | t }}</h1>
+      <div>
+        <h1 class="title title--primary">{{ 'sections.cart.title' | t }}</h1>
+        <p class="gy-cart-page__count">
+          {%- if cart.item_count == 1 -%}
+            {{ 'sections.cart.item_count.one' | t: count: cart.item_count }}
+          {%- else -%}
+            {{ 'sections.cart.item_count.other' | t: count: cart.item_count }}
+          {%- endif -%}
+        </p>
+      </div>
       <a href="{{ routes.all_products_collection_url }}" class="underlined-link">
         {{- 'general.continue_shopping' | t -}}
       </a>
     </div>
 
     <div class="cart__warnings">
+      <div class="gy-cart-empty__icon" aria-hidden="true">
+        {{- 'icon-cart.svg' | inline_asset_content -}}
+      </div>
       <h1 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h1>
-      <a href="{{ routes.all_products_collection_url }}" class="button">
-        {{ 'general.continue_shopping' | t }}
+      <p class="gy-cart-empty__text">{{ 'sections.cart.empty_text' | t }}</p>
+      <a href="{{ routes.all_products_collection_url }}" class="button gy-cart-empty__button">
+        {{ 'sections.cart.start_shopping' | t }}
       </a>
 
       {%- if shop.customer_accounts_enabled and customer == null -%}
@@ -471,6 +489,7 @@
 {% schema %}
 {
   "name": "t:sections.main-cart-items.name",
+  "class": "gy-cart-items-section",
   "settings": [
     {
       "type": "color_scheme",

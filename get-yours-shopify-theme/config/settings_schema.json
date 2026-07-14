@@ -1436,6 +1436,23 @@
       },
       {
         "type": "header",
+        "content": "Get Yours cart"
+      },
+      {
+        "type": "checkbox",
+        "id": "enable_free_shipping_progress",
+        "label": "Show free-shipping progress",
+        "default": true
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Free-shipping threshold",
+        "info": "Enter the threshold in major currency units.",
+        "default": 770
+      },
+      {
+        "type": "header",
         "content": "t:settings_schema.cart.settings.cart_drawer.header"
       },
       {
