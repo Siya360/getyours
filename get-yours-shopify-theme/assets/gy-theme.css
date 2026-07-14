@@ -747,6 +747,11 @@
   background: var(--gy-bg);
 }
 
+.gy-product-recommendations {
+  contain: paint;
+  overflow-x: hidden;
+}
+
 .gy-product-recommendations:empty {
   display: none;
 }
