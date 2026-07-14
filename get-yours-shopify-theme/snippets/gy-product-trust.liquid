@@ -1,0 +1,28 @@
+{% doc %}
+  Renders merchant-configurable, conservative product reassurance items.
+
+  @param {object} blocks - Trust-item blocks from the product section.
+
+  @example
+  {% render 'gy-product-trust', blocks: trust_blocks %}
+{% enddoc %}
+
+{%- if blocks.size > 0 -%}
+  <div class="gy-product-trust" role="list">
+    {%- for trust_block in blocks -%}
+      {%- capture item_content -%}
+        <span class="gy-product-trust__icon">{% render 'gy-icon', icon: trust_block.settings.icon %}</span>
+        <span>{{ trust_block.settings.label | escape }}</span>
+      {%- endcapture -%}
+      {%- if trust_block.settings.url != blank -%}
+        <a class="gy-product-trust__item focus-inset" href="{{ trust_block.settings.url }}" role="listitem" {{ trust_block.shopify_attributes }}>
+          {{ item_content }}
+        </a>
+      {%- else -%}
+        <div class="gy-product-trust__item" role="listitem" {{ trust_block.shopify_attributes }}>
+          {{ item_content }}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+{%- endif -%}

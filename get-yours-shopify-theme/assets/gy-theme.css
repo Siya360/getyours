@@ -739,6 +739,131 @@
   }
 }
 
+.gy-product-trust {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 1.6rem;
+  border: 0.1rem solid rgba(245, 183, 0, 0.45);
+  border-radius: var(--gy-radius-md);
+  background: var(--gy-gold-soft);
+}
+
+.gy-product-trust__item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 4.4rem;
+  color: var(--gy-navy);
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.gy-product-trust__icon {
+  display: grid;
+  flex: 0 0 3.6rem;
+  width: 3.6rem;
+  height: 3.6rem;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--gy-surface);
+  color: var(--gy-blue);
+}
+
+.gy-product-trust__icon .gy-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.gy-product-tabs {
+  display: block;
+  margin-top: clamp(4rem, 6vw, 7.2rem);
+  overflow: hidden;
+  border: 0.1rem solid var(--gy-border);
+  border-radius: var(--gy-radius-lg);
+  background: var(--gy-surface);
+}
+
+.gy-product-tabs__list {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 0.1rem solid var(--gy-border);
+  scrollbar-width: thin;
+}
+
+.gy-product-tabs__tab {
+  flex: 0 0 auto;
+  min-height: 5.6rem;
+  padding: 0 2.4rem;
+  border: 0;
+  border-bottom: 0.3rem solid transparent;
+  background: transparent;
+  color: var(--gy-muted);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gy-product-tabs__tab[aria-selected='true'] {
+  border-bottom-color: var(--gy-blue);
+  color: var(--gy-blue);
+}
+
+.gy-product-tabs__tab:focus-visible {
+  outline: 0.2rem solid var(--gy-blue);
+  outline-offset: -0.4rem;
+}
+
+.gy-product-tabs__panel {
+  padding: clamp(2rem, 4vw, 4rem);
+  color: var(--gy-text);
+  line-height: 1.7;
+}
+
+.gy-product-tabs__panel[hidden] {
+  display: none;
+}
+
+.gy-product-tabs__panel.rte > :first-child {
+  margin-top: 0;
+}
+
+.gy-product-tabs__panel.rte > :last-child {
+  margin-bottom: 0;
+}
+
+.gy-product-tabs__faq {
+  border-bottom: 0.1rem solid var(--gy-border);
+}
+
+.gy-product-tabs__faq:last-child {
+  border-bottom: 0;
+}
+
+.gy-product-tabs__faq summary {
+  padding: 1.6rem 0;
+  color: var(--gy-navy);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gy-product-tabs__faq .rte {
+  padding-bottom: 1.6rem;
+}
+
+@media screen and (max-width: 749px) {
+  .gy-product-trust {
+    grid-template-columns: 1fr;
+  }
+
+  .gy-product-tabs__tab {
+    min-height: 5.2rem;
+    padding-inline: 1.8rem;
+  }
+}
+
 /* Product detail */
 .gy-main-product {
   background: var(--gy-cloud);

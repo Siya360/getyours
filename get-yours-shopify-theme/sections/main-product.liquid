@@ -41,6 +41,7 @@
 
   <script src="{{ 'product-info.js' | asset_url }}" defer="defer"></script>
   <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+  <script src="{{ 'gy-product.js' | asset_url }}" defer="defer"></script>
   {%- if product.quantity_price_breaks_configured? -%}
     <script src="{{ 'show-more.js' | asset_url }}" defer="defer"></script>
     <script src="{{ 'price-per-item.js' | asset_url }}" defer="defer"></script>
@@ -86,6 +87,7 @@
             class="product__info-container{% if section.settings.enable_sticky_info %} product__column-sticky{% endif %}"
           >
             {%- assign product_form_id = 'product-form-' | append: section.id -%}
+            {%- assign trust_rendered = false -%}
 
             {%- for block in section.blocks -%}
               {%- case block.type -%}
@@ -506,6 +508,13 @@
                     section_id: section.id,
                     show_pickup_availability: true
                   -%}
+                {%- when 'trust_item' -%}
+                  {%- unless trust_rendered -%}
+                    {%- assign trust_blocks = section.blocks | where: 'type', 'trust_item' -%}
+                    {% render 'gy-product-trust', blocks: trust_blocks %}
+                    {%- assign trust_rendered = true -%}
+                  {%- endunless -%}
+                {%- when 'delivery_tab', 'returns_tab', 'faq' -%}
                 {%- when 'rating' -%}
                   {%- if product.metafields.reviews.rating.value != blank -%}
                     <div class="rating-wrapper">
@@ -704,6 +713,8 @@
           </section>
         </div>
       </div>
+
+      {% render 'gy-product-tabs', product: product, section: section %}
 
       {% render 'product-media-modal', variant_images: variant_images %}
 
@@ -969,6 +980,62 @@
           "step": 5,
           "default": 30
         }
+      ]
+    },
+    {
+      "type": "trust_item",
+      "name": "Trust item",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "secure", "label": "Secure payments" },
+            { "value": "delivery", "label": "Delivery" },
+            { "value": "support", "label": "Support" },
+            { "value": "check", "label": "Information" }
+          ],
+          "default": "secure"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Secure Payments"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Optional link"
+        }
+      ]
+    },
+    {
+      "type": "delivery_tab",
+      "name": "Delivery tab",
+      "limit": 1,
+      "settings": [
+        { "type": "richtext", "id": "content", "label": "Content" },
+        { "type": "page", "id": "page", "label": "Optional page" }
+      ]
+    },
+    {
+      "type": "returns_tab",
+      "name": "Returns tab",
+      "limit": 1,
+      "settings": [
+        { "type": "richtext", "id": "content", "label": "Content" },
+        { "type": "page", "id": "page", "label": "Optional page" }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "FAQ",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
       ]
     },
     {

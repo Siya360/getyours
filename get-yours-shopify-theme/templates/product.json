@@ -50,36 +50,49 @@
             "show_gift_card_recipient": true
           }
         },
-        "trust_reassurance": {
-          "type": "custom_liquid",
+        "secure_payments": {
+          "type": "trust_item",
           "settings": {
-            "custom_liquid": "<div class='gy-product-reassurance' role='list'><div class='gy-product-reassurance__item' role='listitem'><strong>Secure checkout</strong><span>Checkout is handled securely through Shopify.</span></div><div class='gy-product-reassurance__item' role='listitem'><strong>Delivery details before payment</strong><span>Delivery timing depends on the product, destination and available shipping route.</span></div><div class='gy-product-reassurance__item' role='listitem'><strong>Support when you need it</strong><span>Get Yours support is available before and after purchase.</span></div><div class='gy-product-reassurance__item' role='listitem'><strong>Free standard shipping on orders of R770 or more</strong></div></div>"
+            "icon": "secure",
+            "label": "Secure Payments",
+            "url": ""
           }
         },
-        "delivery_information": {
-          "type": "collapsible_tab",
+        "clear_delivery": {
+          "type": "trust_item",
           "settings": {
-            "heading": "Delivery information",
-            "icon": "truck",
-            "content": "<p>Delivery timing depends on the product, destination and available shipping route.</p>",
+            "icon": "delivery",
+            "label": "Clear Delivery",
+            "url": ""
+          }
+        },
+        "whatsapp_support": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "support",
+            "label": "WhatsApp Support",
+            "url": ""
+          }
+        },
+        "returns_information": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "check",
+            "label": "Returns Information",
+            "url": ""
+          }
+        },
+        "delivery_tab": {
+          "type": "delivery_tab",
+          "settings": {
+            "content": "<p>Delivery estimates and available methods are shown during checkout and may vary by destination and product.</p>",
             "page": ""
           }
         },
-        "returns_exchanges": {
-          "type": "collapsible_tab",
+        "returns_tab": {
+          "type": "returns_tab",
           "settings": {
-            "heading": "Returns & exchanges",
-            "icon": "return",
-            "content": "<p>Return and exchange support is available according to the store policy.</p>",
-            "page": ""
-          }
-        },
-        "support": {
-          "type": "collapsible_tab",
-          "settings": {
-            "heading": "Support",
-            "icon": "chat_bubble",
-            "content": "<p>Need help before or after ordering? Contact Get Yours support.</p>",
+            "content": "<p>Return eligibility and conditions depend on the published Get Yours returns policy.</p>",
             "page": ""
           }
         },
@@ -99,10 +112,12 @@
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
-        "trust_reassurance",
-        "delivery_information",
-        "returns_exchanges",
-        "support",
+        "secure_payments",
+        "clear_delivery",
+        "whatsapp_support",
+        "returns_information",
+        "delivery_tab",
+        "returns_tab",
         "share"
       ],
       "settings": {

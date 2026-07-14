@@ -1,0 +1,109 @@
+{% doc %}
+  Renders accessible product information tabs from live product data and section blocks.
+
+  @param {product} product - Current product.
+  @param {section} section - Main product section.
+
+  @example
+  {% render 'gy-product-tabs', product: product, section: section %}
+{% enddoc %}
+
+{%- liquid
+  assign delivery_blocks = section.blocks | where: 'type', 'delivery_tab'
+  assign returns_blocks = section.blocks | where: 'type', 'returns_tab'
+  assign faq_blocks = section.blocks | where: 'type', 'faq'
+  assign delivery_block = delivery_blocks.first
+  assign returns_block = returns_blocks.first
+
+  assign has_description = false
+  if product.description != blank
+    assign has_description = true
+  endif
+
+  assign has_delivery = false
+  if delivery_block.settings.content != blank or delivery_block.settings.page != blank
+    assign has_delivery = true
+  endif
+
+  assign has_returns = false
+  if returns_block.settings.content != blank or returns_block.settings.page != blank
+    assign has_returns = true
+  endif
+
+  assign tab_count = 0
+  if has_description
+    assign tab_count = tab_count | plus: 1
+  endif
+  if has_delivery
+    assign tab_count = tab_count | plus: 1
+  endif
+  if has_returns
+    assign tab_count = tab_count | plus: 1
+  endif
+  if faq_blocks.size > 0
+    assign tab_count = tab_count | plus: 1
+  endif
+-%}
+
+{%- if tab_count > 0 -%}
+  <gy-product-tabs class="gy-product-tabs">
+    <div class="gy-product-tabs__list" role="tablist" aria-label="{{ 'sections.gy_product.information' | t }}">
+      {%- assign first_tab = true -%}
+      {%- if has_description -%}
+        <button id="GyTab-description-{{ section.id }}" class="gy-product-tabs__tab" type="button" role="tab" aria-selected="true" aria-controls="GyPanel-description-{{ section.id }}" tabindex="0">
+          {{ 'sections.gy_product.description' | t }}
+        </button>
+        {%- assign first_tab = false -%}
+      {%- endif -%}
+      {%- if has_delivery -%}
+        <button id="GyTab-delivery-{{ section.id }}" class="gy-product-tabs__tab" type="button" role="tab" aria-selected="{% if first_tab %}true{% else %}false{% endif %}" aria-controls="GyPanel-delivery-{{ section.id }}" tabindex="{% if first_tab %}0{% else %}-1{% endif %}">
+          {{ 'sections.gy_product.delivery' | t }}
+        </button>
+        {%- assign first_tab = false -%}
+      {%- endif -%}
+      {%- if has_returns -%}
+        <button id="GyTab-returns-{{ section.id }}" class="gy-product-tabs__tab" type="button" role="tab" aria-selected="{% if first_tab %}true{% else %}false{% endif %}" aria-controls="GyPanel-returns-{{ section.id }}" tabindex="{% if first_tab %}0{% else %}-1{% endif %}">
+          {{ 'sections.gy_product.returns' | t }}
+        </button>
+        {%- assign first_tab = false -%}
+      {%- endif -%}
+      {%- if faq_blocks.size > 0 -%}
+        <button id="GyTab-faq-{{ section.id }}" class="gy-product-tabs__tab" type="button" role="tab" aria-selected="{% if first_tab %}true{% else %}false{% endif %}" aria-controls="GyPanel-faq-{{ section.id }}" tabindex="{% if first_tab %}0{% else %}-1{% endif %}">
+          {{ 'sections.gy_product.faqs' | t }}
+        </button>
+      {%- endif -%}
+    </div>
+
+    {%- assign first_panel = true -%}
+    {%- if has_description -%}
+      <div id="GyPanel-description-{{ section.id }}" class="gy-product-tabs__panel rte" role="tabpanel" aria-labelledby="GyTab-description-{{ section.id }}" tabindex="0">
+        {{ product.description }}
+      </div>
+      {%- assign first_panel = false -%}
+    {%- endif -%}
+    {%- if has_delivery -%}
+      <div id="GyPanel-delivery-{{ section.id }}" class="gy-product-tabs__panel rte" role="tabpanel" aria-labelledby="GyTab-delivery-{{ section.id }}" tabindex="0"{% unless first_panel %} hidden{% endunless %}>
+        {{ delivery_block.settings.content }}
+        {{ delivery_block.settings.page.content }}
+      </div>
+      {%- assign first_panel = false -%}
+    {%- endif -%}
+    {%- if has_returns -%}
+      <div id="GyPanel-returns-{{ section.id }}" class="gy-product-tabs__panel rte" role="tabpanel" aria-labelledby="GyTab-returns-{{ section.id }}" tabindex="0"{% unless first_panel %} hidden{% endunless %}>
+        {{ returns_block.settings.content }}
+        {{ returns_block.settings.page.content }}
+      </div>
+      {%- assign first_panel = false -%}
+    {%- endif -%}
+    {%- if faq_blocks.size > 0 -%}
+      <div id="GyPanel-faq-{{ section.id }}" class="gy-product-tabs__panel" role="tabpanel" aria-labelledby="GyTab-faq-{{ section.id }}" tabindex="0"{% unless first_panel %} hidden{% endunless %}>
+        {%- for faq_block in faq_blocks -%}
+          <details class="gy-product-tabs__faq" {{ faq_block.shopify_attributes }}>
+            <summary>{{ faq_block.settings.question | escape }}</summary>
+            <div class="rte">{{ faq_block.settings.answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </gy-product-tabs>
+{%- endif -%}

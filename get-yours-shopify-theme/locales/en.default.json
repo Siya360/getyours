@@ -311,7 +311,12 @@
     },
     "gy_product": {
       "breadcrumb_label": "Breadcrumb",
-      "home": "Home"
+      "delivery": "Delivery",
+      "description": "Description",
+      "faqs": "FAQs",
+      "home": "Home",
+      "information": "Product information",
+      "returns": "Returns"
     },
     "gy_collection": {
       "active_filters": "Active filters",
