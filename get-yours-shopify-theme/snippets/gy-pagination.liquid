@@ -1,0 +1,50 @@
+{% doc %}
+  Renders accessible Shopify pagination controls.
+
+  @param {paginate} paginate - Shopify paginate object.
+
+  @example
+  {% render 'gy-pagination', paginate: paginate %}
+{% enddoc %}
+
+{%- if paginate.pages > 1 -%}
+  <nav class="gy-pagination" aria-label="{{ 'sections.gy_collection.pagination_label' | t }}">
+    <ul class="gy-pagination__list" role="list">
+      <li>
+        {%- if paginate.previous -%}
+          <a class="gy-pagination__item gy-pagination__item--previous focus-inset" href="{{ paginate.previous.url }}" aria-label="{{ 'sections.gy_collection.previous_page' | t }}">
+            <span class="svg-wrapper" aria-hidden="true">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>
+          </a>
+        {%- else -%}
+          <span class="gy-pagination__item gy-pagination__item--previous gy-pagination__item--disabled" aria-hidden="true">
+            <span class="svg-wrapper">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>
+          </span>
+        {%- endif -%}
+      </li>
+
+      {%- for part in paginate.parts -%}
+        <li>
+          {%- if part.is_link -%}
+            <a class="gy-pagination__item focus-inset" href="{{ part.url }}" aria-label="{{ 'sections.gy_collection.page_label' | t: page: part.title }}">{{ part.title }}</a>
+          {%- elsif part.title == paginate.current_page -%}
+            <span class="gy-pagination__item gy-pagination__item--current" aria-current="page" aria-label="{{ 'sections.gy_collection.current_page_label' | t: page: part.title }}">{{ part.title }}</span>
+          {%- else -%}
+            <span class="gy-pagination__ellipsis" aria-hidden="true">{{ part.title }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+
+      <li>
+        {%- if paginate.next -%}
+          <a class="gy-pagination__item gy-pagination__item--next focus-inset" href="{{ paginate.next.url }}" aria-label="{{ 'sections.gy_collection.next_page' | t }}">
+            <span class="svg-wrapper" aria-hidden="true">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>
+          </a>
+        {%- else -%}
+          <span class="gy-pagination__item gy-pagination__item--next gy-pagination__item--disabled" aria-hidden="true">
+            <span class="svg-wrapper">{{- 'icon-arrow.svg' | inline_asset_content -}}</span>
+          </span>
+        {%- endif -%}
+      </li>
+    </ul>
+  </nav>
+{%- endif -%}

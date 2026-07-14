@@ -309,6 +309,24 @@
       "from_price": "From",
       "in_stock": "In stock"
     },
+    "gy_collection": {
+      "all_collections": "Browse all collections",
+      "breadcrumb_label": "Breadcrumb",
+      "categories": "Categories",
+      "clear_filters": "Clear filters",
+      "current_page_label": "Current page, page {{ page }}",
+      "filters": "Filters",
+      "home": "Home",
+      "next_page": "Next page",
+      "no_filter_results": "No products match these filters",
+      "no_filter_results_text": "Try removing one or more filters to see more products.",
+      "no_products": "No products available yet",
+      "no_products_text": "Explore another collection while new products are being prepared.",
+      "page_label": "Page {{ page }}",
+      "pagination_label": "Collection pagination",
+      "previous_page": "Previous page",
+      "showing_products": "Showing {{ first }}–{{ last }} of {{ total }} products"
+    },
     "cart": {
       "title": "Your cart",
       "caption": "Cart items",
