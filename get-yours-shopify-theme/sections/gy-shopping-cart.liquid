@@ -504,7 +504,7 @@
               >{{ cart.note }}</textarea>
             </cart-note>
           {%- endif -%}
-    
+
           <div class="cart__blocks">
             <h2 class="gy-cart-summary__heading">{{ 'sections.cart.order_summary' | t }}</h2>
             {% for block in section.blocks %}
@@ -537,14 +537,14 @@
                         </ul>
                       {%- endif -%}
                     </div>
-    
+
                     <div class="totals">
                       <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
                       <p class="totals__total-value">{{ cart.total_price | money }}</p>
                     </div>
-    
+
                     {% render 'gy-free-shipping-progress' %}
-    
+
                     <small class="tax-note caption-large rte">
                       {%- if cart.duties_included and cart.taxes_included -%}
                         {%- if shop.shipping_policy.body == blank -%}
@@ -584,9 +584,9 @@
                         {%- endif -%}
                       {%- endif -%}
                     </small>
-    
+
                     <p class="gy-cart-summary__discount-note">{{ 'sections.cart.discount_at_checkout' | t }}</p>
-    
+
                     {% render 'gy-cart-reassurance' %}
                   </div>
                 {%- else -%}
@@ -604,7 +604,7 @@
                       {{ 'sections.cart.checkout' | t }}
                     </button>
                   </div>
-    
+
                   {%- if additional_checkout_buttons -%}
                     <div class="cart__dynamic-checkout-buttons additional-checkout-buttons">
                       {{ content_for_additional_checkout_buttons }}
@@ -612,7 +612,7 @@
                   {%- endif -%}
               {%- endcase -%}
             {% endfor %}
-    
+
             <div id="cart-errors"></div>
           </div>
         </div>
