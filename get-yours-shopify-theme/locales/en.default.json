@@ -316,6 +316,9 @@
       "faqs": "FAQs",
       "home": "Home",
       "information": "Product information",
+      "next_related": "Next related products",
+      "previous_related": "Previous related products",
+      "related_carousel": "Related products",
       "returns": "Returns"
     },
     "gy_collection": {
