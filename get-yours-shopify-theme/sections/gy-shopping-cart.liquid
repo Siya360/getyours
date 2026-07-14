@@ -513,9 +513,16 @@
                   {% render block %}
                 {%- when 'subtotal' -%}
                   <div class="js-contents" {{ block.shopify_attributes }}>
+                    {%- capture cart_item_count_label -%}
+                      {%- if cart.item_count == 1 -%}
+                        {{ 'sections.cart.item_count.one' | t: count: cart.item_count }}
+                      {%- else -%}
+                        {{ 'sections.cart.item_count.other' | t: count: cart.item_count }}
+                      {%- endif -%}
+                    {%- endcapture -%}
                     <div class="gy-cart-summary__row">
-                      <span>{{ 'sections.cart.subtotal_with_count' | t: count: cart.item_count }}</span>
-                      <strong>{{ cart.items_subtotal_price | money_with_currency }}</strong>
+                      <span>{{ 'sections.cart.subtotal' | t }} ({{ cart_item_count_label | strip }})</span>
+                      <strong>{{ cart.items_subtotal_price | money }}</strong>
                     </div>
                     <div>
                       {%- if cart.cart_level_discount_applications.size > 0 -%}
@@ -533,7 +540,7 @@
     
                     <div class="totals">
                       <h2 class="totals__total">{{ 'sections.cart.estimated_total' | t }}</h2>
-                      <p class="totals__total-value">{{ cart.total_price | money_with_currency }}</p>
+                      <p class="totals__total-value">{{ cart.total_price | money }}</p>
                     </div>
     
                     {% render 'gy-free-shipping-progress' %}
@@ -668,4 +675,3 @@
   ]
 }
 {% endschema %}
-
