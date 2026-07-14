@@ -18,9 +18,19 @@
           "type": "price",
           "settings": {}
         },
-        "description": {
-          "type": "description",
-          "settings": {}
+        "inventory": {
+          "type": "inventory",
+          "settings": {
+            "text_style": "body",
+            "inventory_threshold": 0,
+            "show_inventory_quantity": false
+          }
+        },
+        "summary": {
+          "type": "summary",
+          "settings": {
+            "words": 30
+          }
         },
         "variant_picker": {
           "type": "variant_picker",
@@ -84,7 +94,8 @@
         "vendor",
         "title",
         "price",
-        "description",
+        "inventory",
+        "summary",
         "variant_picker",
         "quantity_selector",
         "buy_buttons",
@@ -100,8 +111,8 @@
         "media_size": "large",
         "constrain_to_viewport": true,
         "media_fit": "contain",
-        "gallery_layout": "stacked",
-        "mobile_thumbnails": "hide",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "show",
         "media_position": "left",
         "image_zoom": "lightbox",
         "hide_variants": true,

@@ -309,6 +309,10 @@
       "from_price": "From",
       "in_stock": "In stock"
     },
+    "gy_product": {
+      "breadcrumb_label": "Breadcrumb",
+      "home": "Home"
+    },
     "gy_collection": {
       "active_filters": "Active filters",
       "all_collections": "Browse all collections",
