@@ -38,7 +38,7 @@
     <div class="title-wrapper-with-link">
       <div>
         <h1 class="title title--primary">{{ 'sections.cart.title' | t }}</h1>
-        <p class="gy-cart-page__count">
+        <p class="gy-cart-page__count" id="cart-page-count">
           {%- if cart.item_count == 1 -%}
             {{ 'sections.cart.item_count.one' | t: count: cart.item_count }}
           {%- else -%}

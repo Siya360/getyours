@@ -36,7 +36,8 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
     super.connectedCallback();
 
     this.cartUpdateUnsubscriber = subscribe(PUB_SUB_EVENTS.cartUpdate, (event) => {
-      if (event.source === 'cart-items') return;
+      const source = this.tagName === 'CART-DRAWER-ITEMS' ? 'cart-drawer-items' : 'cart-items';
+      if (event.source === source) return;
       return this.onCartUpdate();
     });
   }
@@ -115,13 +116,15 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
         .then((response) => response.text())
         .then((responseText) => {
           const html = new DOMParser().parseFromString(responseText, 'text/html');
-          const selectors = ['cart-drawer-items', '.cart-drawer__footer'];
-          for (const selector of selectors) {
-            const targetElement = document.querySelector(selector);
-            const sourceElement = html.querySelector(selector);
-            if (targetElement && sourceElement) {
-              targetElement.replaceWith(sourceElement);
-            }
+          const cartDrawer = document.querySelector('cart-drawer');
+          const sourceCartDrawer = html.querySelector('cart-drawer');
+          const targetInner = cartDrawer?.querySelector('.drawer__inner');
+          const sourceInner = sourceCartDrawer?.querySelector('.drawer__inner');
+
+          if (cartDrawer && sourceCartDrawer && targetInner && sourceInner) {
+            targetInner.innerHTML = sourceInner.innerHTML;
+            targetInner.className = sourceInner.className;
+            cartDrawer.classList.toggle('is-empty', sourceCartDrawer.classList.contains('is-empty'));
           }
         })
         .catch((e) => {
@@ -181,6 +184,11 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
         id: 'main-cart-items',
         section: document.getElementById('main-cart-items').dataset.id,
         selector: '.js-contents',
+      },
+      {
+        id: 'cart-page-count',
+        section: document.getElementById('main-cart-items').dataset.id,
+        selector: '.gy-cart-page__count',
       },
       {
         id: 'cart-icon-bubble',
@@ -307,7 +315,8 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
           }
         });
 
-        publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: parsedState, variantId: variantId });
+        const source = this.tagName === 'CART-DRAWER-ITEMS' ? 'cart-drawer-items' : 'cart-items';
+        publish(PUB_SUB_EVENTS.cartUpdate, { source, cartData: parsedState, variantId: variantId });
       })
       .catch((e) => {
         this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.add('hidden'));
