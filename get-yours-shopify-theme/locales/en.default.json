@@ -355,7 +355,15 @@
       "new_estimated_total": "New estimated total",
       "note": "Order special instructions",
       "checkout": "Check out",
+      "close_cart": "Close cart",
       "empty": "Your cart is empty",
+      "empty_text": "Discover practical everyday finds for your home, desk and lifestyle.",
+      "item_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      },
+      "start_shopping": "Start shopping",
+      "view_cart": "View cart",
       "free_shipping_reassurance": "Free standard shipping on orders of R770 or more.",
       "support_reassurance": "Need a hand before checkout? Our support team is here to help.",
       "product_disclosure": "Product disclosure",

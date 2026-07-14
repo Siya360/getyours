@@ -1,9 +1,9 @@
-{% comment %}
-  Renders cart drawer
+{% doc %}
+  Renders the Dawn cart drawer with Get Yours presentation.
 
-  Usage:
+  @example
   {% render 'cart-drawer' %}
-{% endcomment %}
+{% enddoc %}
 
 {{ 'quantity-popover.css' | asset_url | stylesheet_tag }}
 {{ 'component-card.css' | asset_url | stylesheet_tag }}
@@ -31,19 +31,23 @@
         <div class="drawer__inner-empty">
           <div class="cart-drawer__warnings center{% if settings.cart_drawer_collection != blank %} cart-drawer__warnings--has-collection{% endif %}">
             <div class="cart-drawer__empty-content">
+              <div class="gy-cart-empty__icon" aria-hidden="true">
+                {{- 'icon-cart.svg' | inline_asset_content -}}
+              </div>
               <h2 class="cart__empty-text">{{ 'sections.cart.empty' | t }}</h2>
+              <p class="gy-cart-empty__text">{{ 'sections.cart.empty_text' | t }}</p>
               <button
                 class="drawer__close"
                 type="button"
                 onclick="this.closest('cart-drawer').close()"
-                aria-label="{{ 'accessibility.close' | t }}"
+                aria-label="{{ 'sections.cart.close_cart' | t }}"
               >
                 <span class="svg-wrapper">
                   {{- 'icon-close.svg' | inline_asset_content -}}
                 </span>
               </button>
-              <a href="{{ routes.all_products_collection_url }}" class="button">
-                {{ 'general.continue_shopping' | t }}
+              <a href="{{ routes.all_products_collection_url }}" class="button gy-cart-empty__button">
+                {{ 'sections.cart.start_shopping' | t }}
               </a>
 
               {%- if shop.customer_accounts_enabled and customer == null -%}
@@ -62,12 +66,21 @@
         </div>
       {%- endif -%}
       <div class="drawer__header">
-        <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
+        <div>
+          <h2 class="drawer__heading">{{ 'sections.cart.title' | t }}</h2>
+          <p class="gy-cart-drawer__count" aria-live="polite">
+            {%- if cart.item_count == 1 -%}
+              {{ 'sections.cart.item_count.one' | t: count: cart.item_count }}
+            {%- else -%}
+              {{ 'sections.cart.item_count.other' | t: count: cart.item_count }}
+            {%- endif -%}
+          </p>
+        </div>
         <button
           class="drawer__close"
           type="button"
           onclick="this.closest('cart-drawer').close()"
-          aria-label="{{ 'accessibility.close' | t }}"
+          aria-label="{{ 'sections.cart.close_cart' | t }}"
         >
           <span class="svg-wrapper">
             {{- 'icon-close.svg' | inline_asset_content -}}
@@ -511,7 +524,7 @@
         <!-- Start blocks -->
         <!-- Subtotals -->
 
-        <div class="cart-drawer__footer" {{ block.shopify_attributes }}>
+        <div class="cart-drawer__footer">
           <div>
             {%- if cart.cart_level_discount_applications.size > 0 -%}
               <ul class="discounts list-unstyled" role="list" aria-label="{{ 'customer.order.discount' | t }}">
@@ -576,7 +589,7 @@
 
         <!-- CTAs -->
 
-        <div class="cart__ctas" {{ block.shopify_attributes }}>
+        <div class="cart__ctas">
           <button
             type="submit"
             id="CartDrawer-Checkout"
@@ -589,6 +602,9 @@
           >
             {{ 'sections.cart.checkout' | t }}
           </button>
+          <a class="button button--secondary gy-cart-drawer__view-cart" href="{{ routes.cart_url }}">
+            {{ 'sections.cart.view_cart' | t }}
+          </a>
         </div>
       </div>
     </div>
