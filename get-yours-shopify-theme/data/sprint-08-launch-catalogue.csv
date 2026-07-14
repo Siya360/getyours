@@ -1,2 +1,2 @@
 catalogue_status,is_product,product_title,category,cj_sku,preferred_variant,recommended_selling_price_zar,promotional_floor_zar,delivery_range,contribution_margin,main_risk,launch_rationale,merchandising_position,decision_date
-MILESTONE_BLOCKED_NO_APPROVED_SKUS,false,,,,,,,,,No candidate has a verified South Africa shipping route,No product may launch under the Sprint 8 approval standard,,2026-07-14
+MILESTONE_NO_ECONOMICALLY_VIABLE_SKUS,false,,,,,,,,,Verified freight makes all eight quoted variants uneconomic at defensible prices,No SKU may launch under the Sprint 8 approval standard; remove R770 free shipping from launch scope,,2026-07-14
