@@ -169,6 +169,7 @@
       {%- endif -%}
     </div>
     {%- if search.performed -%}
+      {%- if search.results_count > 0 or search.filters != empty -%}
       {%- if section.settings.enable_sorting
         and section.settings.filter_type == 'vertical'
         and search.filters != empty
@@ -345,6 +346,7 @@
           {%- endif -%}
         </div>
       </div>
+      {%- endif -%}
     {%- endif -%}
   </div>
 {% endpaginate %}

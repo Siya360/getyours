@@ -41,6 +41,16 @@
     if section.blocks.size == 1 and section.blocks[0].type == 'brand_information' and brand_empty and has_social_icons == false and section.settings.newsletter_enable == false and section.settings.enable_follow_on_shop == false
       assign only_empty_brand = true
     endif
+
+    assign has_support_block = false
+    assign has_policy_block = false
+    for block in section.blocks
+      if block.type == 'support_links'
+        assign has_support_block = true
+      elsif block.type == 'policy_links'
+        assign has_policy_block = true
+      endif
+    endfor
   -%}
   {%- if section.blocks.size > 0
     or section.settings.newsletter_enable
@@ -208,6 +218,26 @@
               </div>
               {%- endif -%}
             {%- endfor -%}
+            {%- if has_support_block == false and pages.contact != blank -%}
+              <div class="footer-block footer-block--menu grid__item">
+                <h2 class="footer-block__heading inline-richtext">{{ 'sections.footer.customer_support' | t }}</h2>
+                <ul class="footer-block__details-content list-unstyled">
+                  <li><a href="{{ pages.contact.url }}" class="link link--text list-menu__item list-menu__item--link">{{ pages.contact.title | escape }}</a></li>
+                </ul>
+              </div>
+            {%- endif -%}
+            {%- if has_policy_block == false and shop.policies.size > 0 -%}
+              <div class="footer-block footer-block--menu grid__item">
+                <h2 class="footer-block__heading inline-richtext">{{ 'sections.footer.legal' | t }}</h2>
+                <ul class="footer-block__details-content list-unstyled">
+                  {%- for policy in shop.policies -%}
+                    {%- if policy != blank -%}
+                      <li><a href="{{ policy.url }}" class="link link--text list-menu__item list-menu__item--link">{{ policy.title | escape }}</a></li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
           </div>
         {%- endif -%}
 
@@ -354,7 +384,7 @@
         <small class="copyright__content"
           >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url -}}
         </small>
-        {%- if section.settings.show_policy -%}
+        {%- if section.settings.show_policy and has_policy_block and shop.policies.size == 0 -%}
           <ul class="policies list-unstyled">
             {%- for policy in shop.policies -%}
               {%- if policy != blank -%}

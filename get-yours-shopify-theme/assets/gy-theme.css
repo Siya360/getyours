@@ -4685,7 +4685,7 @@ cart-drawer .drawer__close:focus-visible,
   }
 }
 
-@media screen and (max-width: 479px) {
+@media screen and (max-width: 374px) {
   .template-search .product-grid.grid--2-col-tablet-down .grid__item {
     width: 100%;
     max-width: 100%;

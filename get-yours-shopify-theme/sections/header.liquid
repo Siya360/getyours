@@ -396,6 +396,17 @@
       this.currentScrollTop = 0;
       this.preventReveal = false;
       this.predictiveSearch = this.querySelector('predictive-search');
+      this.onPredictiveSearchKeyup = (event) => {
+        if (event.key === 'Escape') this.predictiveSearch?.close();
+        if (
+          event.key === 'Enter' &&
+          this.predictiveSearch?.getQuery().length &&
+          !this.predictiveSearch.querySelector('[aria-selected="true"] a')
+        ) {
+          this.predictiveSearch.input.form.requestSubmit();
+        }
+      };
+      this.predictiveSearch?.addEventListener('keyup', this.onPredictiveSearchKeyup);
 
       this.onScrollHandler = this.onScroll.bind(this);
       this.hideHeaderOnScrollUp = () => (this.preventReveal = true);
@@ -413,6 +424,7 @@
     disconnectedCallback() {
       this.removeEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
       window.removeEventListener('scroll', this.onScrollHandler);
+      this.predictiveSearch?.removeEventListener('keyup', this.onPredictiveSearchKeyup);
     }
 
     createObserver() {

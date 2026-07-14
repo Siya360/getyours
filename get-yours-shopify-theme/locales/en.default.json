@@ -411,7 +411,9 @@
       }
     },
     "footer": {
-      "payment": "Payment methods"
+      "payment": "Payment methods",
+      "customer_support": "Customer Support",
+      "legal": "Legal"
     },
     "featured_blog": {
       "view_all": "View all",
