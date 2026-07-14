@@ -67,8 +67,19 @@
             {% endif %}
           >
             {%- for block in section.blocks -%}
+              {%- liquid
+                assign render_footer_block = true
+                if block.type == 'link_list' and block.settings.menu == blank
+                  assign render_footer_block = false
+                elsif block.type == 'support_links' and block.settings.menu == blank and pages.contact == blank and block.settings.contact_email == blank
+                  assign render_footer_block = false
+                elsif block.type == 'policy_links' and block.settings.menu == blank and shop.policies.size == 0
+                  assign render_footer_block = false
+                endif
+              -%}
+              {%- if render_footer_block -%}
               <div
-                class="footer-block grid__item{% if block.type == 'link_list' %} footer-block--menu{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+                class="footer-block grid__item{% if block.type == 'link_list' or block.type == 'support_links' or block.type == 'policy_links' %} footer-block--menu{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                 {{ block.shopify_attributes }}
                 {% if settings.animations_reveal_on_scroll %}
                   data-cascade
@@ -103,16 +114,20 @@
                     {%- endif -%}
                   {%- when 'brand_information' -%}
                     <div class="footer-block__brand-info">
-                      {%- if settings.brand_image != blank -%}
+                      {%- liquid
+                        assign footer_brand_image = block.settings.logo | default: settings.brand_image
+                        assign footer_brand_description = block.settings.description | default: settings.brand_description
+                      -%}
+                      {%- if footer_brand_image != blank -%}
                         {%- assign brand_image_height = settings.brand_image_width
-                          | divided_by: settings.brand_image.aspect_ratio
+                          | divided_by: footer_brand_image.aspect_ratio
                         -%}
                         <div
                           class="footer-block__image-wrapper"
                           style="max-width: min(100%, {{ settings.brand_image_width }}px);"
                         >
                           {{
-                            settings.brand_image
+                            footer_brand_image
                             | image_url: width: 1100
                             | image_tag:
                               loading: 'lazy',
@@ -125,13 +140,49 @@
                       {%- if settings.brand_headline != blank -%}
                         <h2 class="footer-block__heading rte">{{ settings.brand_headline }}</h2>
                       {%- endif -%}
-                      {%- if settings.brand_description != blank -%}
-                        <div class="rte">{{ settings.brand_description }}</div>
+                      {%- if footer_brand_description != blank -%}
+                        <div class="rte">{{ footer_brand_description }}</div>
                       {%- endif -%}
                       {%- if block.settings.show_social and has_social_icons -%}
                         {%- render 'social-icons', class: 'footer__list-social' -%}
                       {%- endif -%}
                     </div>
+                  {%- when 'support_links' -%}
+                    {%- liquid
+                      assign support_menu = block.settings.menu
+                      assign contact_page = pages.contact
+                    -%}
+                    {%- if support_menu != blank or contact_page != blank or block.settings.contact_email != blank -%}
+                      <ul class="footer-block__details-content list-unstyled">
+                        {%- if support_menu != blank -%}
+                          {%- for link in support_menu.links -%}
+                            <li><a href="{{ link.url }}" class="link link--text list-menu__item list-menu__item--link">{{ link.title | escape }}</a></li>
+                          {%- endfor -%}
+                        {%- elsif contact_page != blank -%}
+                          <li><a href="{{ contact_page.url }}" class="link link--text list-menu__item list-menu__item--link">{{ contact_page.title | escape }}</a></li>
+                        {%- endif -%}
+                        {%- if block.settings.contact_email != blank -%}
+                          <li><a href="mailto:{{ block.settings.contact_email | escape }}" class="link link--text list-menu__item list-menu__item--link">{{ block.settings.contact_email | escape }}</a></li>
+                        {%- endif -%}
+                      </ul>
+                    {%- endif -%}
+                  {%- when 'policy_links' -%}
+                    {%- assign legal_menu = block.settings.menu -%}
+                    {%- if legal_menu != blank or shop.policies.size > 0 -%}
+                      <ul class="footer-block__details-content list-unstyled">
+                        {%- if legal_menu != blank -%}
+                          {%- for link in legal_menu.links -%}
+                            <li><a href="{{ link.url }}" class="link link--text list-menu__item list-menu__item--link">{{ link.title | escape }}</a></li>
+                          {%- endfor -%}
+                        {%- else -%}
+                          {%- for policy in shop.policies -%}
+                            {%- if policy != blank -%}
+                              <li><a href="{{ policy.url }}" class="link link--text list-menu__item list-menu__item--link">{{ policy.title | escape }}</a></li>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        {%- endif -%}
+                      </ul>
+                    {%- endif -%}
                   {%- when 'image' -%}
                     <div class="footer-block__details-content footer-block-image {{ block.settings.alignment }}">
                       {%- if block.settings.image != blank -%}
@@ -155,6 +206,7 @@
                     </div>
                 {%- endcase -%}
               </div>
+              {%- endif -%}
             {%- endfor -%}
           </div>
         {%- endif -%}
@@ -302,7 +354,6 @@
         <small class="copyright__content"
           >&copy; {{ 'now' | date: '%Y' }}, {{ shop.name | link_to: routes.root_url -}}
         </small>
-        <small class="copyright__content">{{ powered_by_link }}</small>
         {%- if section.settings.show_policy -%}
           <ul class="policies list-unstyled">
             {%- for policy in shop.policies -%}
@@ -351,6 +402,16 @@
       "name": "t:sections.footer.blocks.brand_information.name",
       "settings": [
         {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Footer logo"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Brand description"
+        },
+        {
           "type": "paragraph",
           "content": "t:sections.footer.blocks.brand_information.settings.paragraph.content"
         },
@@ -360,6 +421,47 @@
           "default": true,
           "label": "t:sections.footer.blocks.brand_information.settings.show_social.label",
           "info": "t:sections.footer.blocks.brand_information.settings.show_social.info"
+        }
+      ]
+    },
+    {
+      "type": "support_links",
+      "name": "Customer support",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "Customer Support",
+          "label": "Heading"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Support menu"
+        },
+        {
+          "type": "text",
+          "id": "contact_email",
+          "label": "Contact email",
+          "info": "Leave blank to hide the email link."
+        }
+      ]
+    },
+    {
+      "type": "policy_links",
+      "name": "Legal links",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "heading",
+          "default": "Legal",
+          "label": "Heading"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Legal menu",
+          "info": "When blank, configured Shopify policies are shown."
         }
       ]
     },
