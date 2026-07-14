@@ -14,39 +14,109 @@
   }
 {%- endstyle -%}
 
+{%- liquid
+  assign fallback_collection = collection
+  if fallback_collection.handle == 'all' or fallback_collection.handle == 'frontpage'
+    assign fallback_collection = blank
+  endif
+
+  if fallback_collection == blank
+    for product_collection in product.collections
+      unless product_collection.handle == 'all' or product_collection.handle == 'frontpage'
+        assign fallback_collection = product_collection
+        break
+      endunless
+    endfor
+  endif
+
+  if fallback_collection == blank
+    assign fallback_collection = section.settings.fallback_collection
+    if fallback_collection.handle == 'all' or fallback_collection.handle == 'frontpage'
+      assign fallback_collection = blank
+    endif
+  endif
+
+  assign has_recommendations = false
+  if recommendations.performed and recommendations.products_count > 0
+    for recommendation in recommendations.products
+      unless recommendation.id == product.id
+        assign has_recommendations = true
+        break
+      endunless
+    endfor
+  endif
+
+  assign has_fallback = false
+  unless has_recommendations
+    for fallback_product in fallback_collection.products limit: 5
+      unless fallback_product.id == product.id
+        assign has_fallback = true
+        break
+      endunless
+    endfor
+  endunless
+-%}
+
 <product-recommendations
   class="gy-product-recommendations section-{{ section.id }}-padding"
   data-url="{{ routes.product_recommendations_url }}?limit={{ section.settings.products_to_show }}&intent=related"
   data-section-id="{{ section.id }}"
   data-product-id="{{ product.id }}"
 >
-  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+  {%- if has_recommendations or has_fallback -%}
     <div class="page-width">
-      <div class="gy-product-recommendations__heading">
-        <div>
-          {%- if section.settings.eyebrow != blank -%}
-            <p class="gy-product-recommendations__eyebrow">{{ section.settings.eyebrow | escape }}</p>
-          {%- endif -%}
-          <h2>{{ section.settings.heading | escape }}</h2>
+      <div class="gy-product-recommendations__surface">
+        <div class="gy-product-recommendations__heading">
+          <div>
+            {%- if section.settings.eyebrow != blank -%}
+              <p class="gy-product-recommendations__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+            {%- endif -%}
+            <h2>{{ section.settings.heading | escape }}</h2>
+          </div>
         </div>
+        <ul class="gy-product-recommendations__grid" role="list">
+          {%- if has_recommendations -%}
+            {%- for recommendation in recommendations.products limit: section.settings.products_to_show -%}
+              {%- unless recommendation.id == product.id -%}
+                <li>
+                  {% render 'gy-product-card',
+                    product: recommendation,
+                    section_id: section.id,
+                    show_availability: true,
+                    show_quick_add: true,
+                    context: 'recommendation',
+                    layout: 'grid',
+                    lazy_load: true
+                  %}
+                </li>
+              {%- endunless -%}
+            {%- endfor -%}
+          {%- else -%}
+            {%- assign fallback_count = 0 -%}
+            {%- for fallback_product in fallback_collection.products -%}
+              {%- unless fallback_product.id == product.id -%}
+                {%- if fallback_count < section.settings.products_to_show -%}
+                  <li>
+                    {% render 'gy-product-card',
+                      product: fallback_product,
+                      section_id: section.id,
+                      show_availability: true,
+                      show_quick_add: true,
+                      context: 'recommendation',
+                      layout: 'grid',
+                      lazy_load: true
+                    %}
+                  </li>
+                  {%- assign fallback_count = fallback_count | plus: 1 -%}
+                {%- endif -%}
+              {%- endunless -%}
+              {%- if fallback_count == section.settings.products_to_show -%}
+                {%- break -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
       </div>
-      <ul class="gy-product-recommendations__grid" role="list">
-        {%- for recommendation in recommendations.products limit: section.settings.products_to_show -%}
-          {%- unless recommendation.id == product.id -%}
-            <li>
-              {% render 'gy-product-card',
-                product: recommendation,
-                section_id: section.id,
-                show_availability: true,
-                show_quick_add: true,
-                context: 'recommendation',
-                layout: 'grid',
-                lazy_load: true
-              %}
-            </li>
-          {%- endunless -%}
-        {%- endfor -%}
-      </ul>
     </div>
   {%- endif -%}
 </product-recommendations>
@@ -77,6 +147,11 @@
       "max": 4,
       "step": 1,
       "default": 4
+    },
+    {
+      "type": "collection",
+      "id": "fallback_collection",
+      "label": "Optional fallback collection"
     },
     {
       "type": "range",

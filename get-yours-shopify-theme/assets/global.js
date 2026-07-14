@@ -1235,7 +1235,7 @@ class ProductRecommendations extends HTMLElement {
         }
       })
       .catch((e) => {
-        console.error(e);
+        if (!this.classList.contains('gy-product-recommendations')) console.error(e);
       });
   }
 }

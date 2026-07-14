@@ -751,6 +751,14 @@
   display: none;
 }
 
+.gy-product-recommendations__surface {
+  padding: clamp(2rem, 3vw, 4rem);
+  border: 0.1rem solid var(--gy-border);
+  border-radius: var(--gy-radius-lg);
+  background: var(--gy-surface);
+  box-shadow: 0 0.6rem 2rem rgba(6, 58, 102, 0.06);
+}
+
 .gy-product-recommendations__heading {
   display: flex;
   align-items: end;

@@ -142,6 +142,7 @@
         "eyebrow": "More to discover",
         "heading": "You Might Also Like",
         "products_to_show": 4,
+        "fallback_collection": "",
         "padding_top": 48,
         "padding_bottom": 64
       }
