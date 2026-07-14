@@ -9,8 +9,16 @@
 
 {%- liquid
   assign breadcrumb_collection = collection
+  if breadcrumb_collection.handle == 'frontpage'
+    assign breadcrumb_collection = blank
+  endif
   if breadcrumb_collection == blank
-    assign breadcrumb_collection = product.collections | first
+    for product_collection in product.collections
+      unless product_collection.handle == 'frontpage'
+        assign breadcrumb_collection = product_collection
+        break
+      endunless
+    endfor
   endif
 -%}
 
