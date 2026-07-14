@@ -153,7 +153,7 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
         },
       ].filter((entry) => entry.section && entry.target);
 
-      const sectionIds = pageSections.map((entry) => entry.section).join(',');
+      const sectionIds = [...new Set(pageSections.map((entry) => entry.section))].join(',');
 
       return fetch(`${routes.cart_url}?sections=${encodeURIComponent(sectionIds)}`)
         .then((response) => response.json())
@@ -238,7 +238,7 @@ class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement
     const body = JSON.stringify({
       line,
       quantity,
-      sections: sectionsToRender.map((section) => section.section),
+      sections: [...new Set(sectionsToRender.map((section) => section.section))],
       sections_url: window.location.pathname,
     });
 

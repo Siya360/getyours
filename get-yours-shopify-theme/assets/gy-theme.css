@@ -3672,33 +3672,39 @@ cart-drawer .drawer__close:focus-visible,
 }
 
 #MainContent[data-template='cart'] {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(32rem, 1fr);
-  align-items: start;
-  gap: 3.2rem;
   padding: clamp(3.2rem, 5vw, 6.4rem) max(1.6rem, calc((100vw - 128rem) / 2));
   background: var(--gy-bg);
 }
 
-#MainContent[data-template='cart'] > .gy-cart-items-section,
-#MainContent[data-template='cart'] > .cart__footer-wrapper,
+#MainContent[data-template='cart'] > .gy-shopping-cart-section,
 #MainContent[data-template='cart'] > .gy-cart-recommendations-section {
+  width: 100%;
   min-width: 0;
 }
 
-#MainContent[data-template='cart'] > .gy-cart-items-section {
-  grid-column: 1;
+.gy-shopping-cart__main {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(32rem, 1fr);
+  align-items: stretch;
+  gap: 3.2rem;
 }
 
-#MainContent[data-template='cart'] > .cart__footer-wrapper {
-  grid-column: 2;
-  position: sticky;
-  top: 15rem;
+.gy-shopping-cart__main > .cart__contents,
+.gy-shopping-cart__main > #main-cart-footer {
+  min-width: 0;
 }
 
 #MainContent[data-template='cart'] > .gy-cart-recommendations-section {
-  grid-column: 1 / -1;
-  margin-top: 2rem;
+  margin-top: clamp(4.8rem, 7vw, 8rem);
+}
+
+#main-cart-footer .page-width {
+  height: 100%;
+}
+
+#main-cart-footer .cart__footer {
+  position: sticky;
+  top: 15rem;
 }
 
 .gy-cart-recommendations-section:has(> div.gy-cart-recommendations:empty) {
@@ -3907,14 +3913,15 @@ cart-drawer .drawer__close:focus-visible,
   }
 
   #MainContent[data-template='cart'] {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2.4rem;
     padding-block: 3.2rem;
   }
 
-  #MainContent[data-template='cart'] > .gy-cart-items-section,
-  #MainContent[data-template='cart'] > .cart__footer-wrapper {
-    grid-column: 1;
+  .gy-shopping-cart__main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.4rem;
+  }
+
+  #main-cart-footer .cart__footer {
     position: static;
   }
 
@@ -3938,13 +3945,12 @@ cart-drawer .drawer__close:focus-visible,
 }
 
 @media screen and (min-width: 750px) and (max-width: 989px) {
-  #MainContent[data-template='cart'] {
+  .gy-shopping-cart__main {
     grid-template-columns: minmax(0, 1fr);
+    gap: 3.2rem;
   }
 
-  #MainContent[data-template='cart'] > .gy-cart-items-section,
-  #MainContent[data-template='cart'] > .cart__footer-wrapper {
-    grid-column: 1;
+  #main-cart-footer .cart__footer {
     position: static;
   }
 
