@@ -3726,12 +3726,16 @@ cart-drawer .drawer__close:focus-visible,
   margin-left: 0;
 }
 
-.gy-cart-recommendations-section:has(> .gy-cart-recommendations:empty) {
+.gy-cart-recommendations-section:has(> div.gy-cart-recommendations:empty) {
   display: none;
 }
 
 .gy-cart-recommendations {
+  display: block;
   width: 100%;
+  contain: paint;
+  overflow-x: hidden;
+  background: var(--gy-bg);
 }
 
 #MainContent[data-template='cart'] .page-width {
