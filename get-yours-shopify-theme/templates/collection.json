@@ -1,0 +1,21 @@
+{
+  "sections": {
+    "main": {
+      "type": "gy-main-collection",
+      "settings": {
+        "category_navigation_menu": "",
+        "products_per_page": 12,
+        "enable_filtering": true,
+        "enable_sorting": true,
+        "enable_view_toggle": true,
+        "show_availability": true,
+        "show_quick_add": true,
+        "show_collection_description": true,
+        "columns_desktop": "3",
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": ["main"]
+}

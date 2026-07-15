@@ -1,0 +1,43 @@
+{% doc %}
+  Renders shared free-standard-shipping progress from the authoritative Shopify cart total.
+
+  @example
+  {% render 'gy-free-shipping-progress' %}
+{% enddoc %}
+
+{%- liquid
+  assign threshold_major = settings.free_shipping_threshold | default: 770
+  assign threshold = threshold_major | times: 100
+  assign remaining = threshold | minus: cart.total_price
+  assign progress = 0
+  if threshold > 0
+    assign progress = cart.total_price | times: 100 | divided_by: threshold
+    if progress > 100
+      assign progress = 100
+    endif
+  endif
+-%}
+
+{%- if settings.enable_free_shipping_progress and threshold > 0 and cart.item_count > 0 -%}
+  <div class="gy-free-shipping" role="status" aria-live="polite">
+    <p class="gy-free-shipping__message">
+      {%- if remaining > 0 -%}
+        {%- assign remaining_money = remaining | money -%}
+        {{ 'sections.cart.free_shipping_remaining' | t: amount: remaining_money }}
+      {%- else -%}
+        {{ 'sections.cart.free_shipping_reached' | t }}
+      {%- endif -%}
+    </p>
+    <div
+      class="gy-free-shipping__track"
+      role="progressbar"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="{{ progress }}"
+      aria-label="{{ 'sections.cart.free_shipping_progress' | t }}"
+    >
+      <span class="gy-free-shipping__bar" style="--gy-shipping-progress: {{ progress }}%;"></span>
+    </div>
+    <p class="gy-free-shipping__caveat">{{ 'sections.cart.free_shipping_caveat' | t }}</p>
+  </div>
+{%- endif -%}

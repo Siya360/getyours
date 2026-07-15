@@ -1,0 +1,101 @@
+{% doc %}
+  Renders collection count, filter, sort, and view controls.
+
+  @param {collection} results - Current collection results.
+  @param {section} section - Parent collection section.
+  @param {number} first - First visible product index.
+  @param {number} last - Last visible product index.
+  @param {number} total - Total matching products.
+
+  @example
+  {% render 'gy-collection-toolbar', results: collection, section: section, first: 1, last: 12, total: 20 %}
+{% enddoc %}
+
+{%- liquid
+  assign active_filter_count = 0
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign current_sort_label = ''
+
+  for filter in results.filters
+    assign active_filter_count = active_filter_count | plus: filter.active_values.size
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign active_filter_count = active_filter_count | plus: 1
+      endif
+    endif
+  endfor
+
+  for option in results.sort_options
+    if option.value == sort_by
+      assign current_sort_label = option.name
+      break
+    endif
+  endfor
+-%}
+
+<gy-collection-controls
+  class="gy-collection-toolbar"
+  data-grid-status="{{ 'sections.gy_collection.grid_view_selected' | t }}"
+  data-list-status="{{ 'sections.gy_collection.list_view_selected' | t }}"
+>
+  <p
+    class="gy-collection-toolbar__count"
+    id="ProductCount"
+    role="status"
+    data-product-count="{{ results.products_count }}"
+    data-total-count="{{ results.all_products_count }}"
+  >
+    {{- 'sections.gy_collection.showing_products' | t: first: first, last: last, total: total -}}
+  </p>
+
+  <div class="gy-collection-toolbar__controls">
+    {%- if section.settings.enable_filtering -%}
+      <button class="gy-collection-control gy-collection-control--filters focus-inset" type="button" data-gy-open-filters aria-haspopup="dialog">
+        <span class="svg-wrapper" aria-hidden="true">{{- 'icon-filter.svg' | inline_asset_content -}}</span>
+        <span>{{ 'sections.gy_collection.filters' | t }}</span>
+        {%- if active_filter_count > 0 -%}<span class="gy-collection-control__count">{{ active_filter_count }}</span>{%- endif -%}
+      </button>
+    {%- endif -%}
+
+    {%- if section.settings.enable_sorting -%}
+      <facet-filters-form class="gy-collection-sort-form">
+        <form id="FacetSortForm">
+          <details class="gy-collection-sort" data-gy-sort-details>
+            <summary class="gy-collection-control focus-inset" aria-expanded="false">
+              <span>{{ 'products.facets.sort_by_label' | t }} {{ current_sort_label | escape }}</span>
+              <span class="svg-wrapper" aria-hidden="true">{{- 'icon-caret.svg' | inline_asset_content -}}</span>
+            </summary>
+            <div class="gy-collection-sort__menu" role="group" aria-label="{{ 'products.facets.sort_by_label' | t }}">
+              {%- for option in results.sort_options -%}
+                <label class="gy-collection-sort__option" for="GySort-{{ section.id }}-{{ forloop.index }}">
+                  <input
+                    id="GySort-{{ section.id }}-{{ forloop.index }}"
+                    type="radio"
+                    name="sort_by"
+                    value="{{ option.value | escape }}"
+                    {% if option.value == sort_by %}checked{% endif %}
+                  >
+                  <span>{{ option.name | escape }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </details>
+        </form>
+      </facet-filters-form>
+    {%- endif -%}
+
+    {%- if section.settings.enable_view_toggle -%}
+      <div class="gy-collection-view-toggle" role="group" aria-label="{{ 'sections.gy_collection.view_options' | t }}">
+        <button class="gy-collection-view-toggle__button focus-inset" type="button" data-gy-view="grid" aria-pressed="true">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 4h6v6H4V4Zm10 0h6v6h-6V4ZM4 14h6v6H4v-6Zm10 0h6v6h-6v-6Z" stroke="currentColor" stroke-width="1.8"/></svg>
+          <span class="visually-hidden">{{ 'sections.gy_collection.grid_view' | t }}</span>
+        </button>
+        <button class="gy-collection-view-toggle__button focus-inset" type="button" data-gy-view="list" aria-pressed="false">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M4 5h3v3H4V5Zm6 0h10M4 10.5h3v3H4v-3Zm6 1.5h10M4 16h3v3H4v-3Zm6 1.5h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="visually-hidden">{{ 'sections.gy_collection.list_view' | t }}</span>
+        </button>
+      </div>
+    {%- endif -%}
+  </div>
+  <span class="visually-hidden" aria-live="polite" data-gy-view-status></span>
+</gy-collection-controls>

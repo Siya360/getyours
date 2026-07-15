@@ -1,0 +1,55 @@
+{% doc %}
+  Renders collection navigation from a menu with a current-store fallback.
+
+  @param {linklist} [menu] - Merchant-configured category menu.
+  @param {collection} collection - Current collection.
+  @param {string} [modifier] - Optional presentation modifier.
+
+  @example
+  {% render 'gy-collection-categories', menu: section.settings.category_navigation_menu, collection: collection %}
+{% enddoc %}
+
+<nav class="gy-collection-categories{% if modifier != blank %} gy-collection-categories--{{ modifier | handle }}{% endif %}" aria-label="{{ 'sections.gy_collection.category_navigation' | t }}">
+  <h3 class="gy-collection-categories__title">{{ 'sections.gy_collection.category' | t }}</h3>
+  <ul class="gy-collection-categories__list" role="list">
+    {%- if menu != blank and menu.links.size > 0 -%}
+      {%- for link in menu.links -%}
+        <li>
+          <a class="gy-collection-categories__link focus-inset{% if link.current %} is-current{% endif %}" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>
+            <span>{{ link.title | escape }}</span>
+          </a>
+        </li>
+      {%- endfor -%}
+    {%- else -%}
+      <li>
+        <a class="gy-collection-categories__link focus-inset{% if collection.handle == 'all' %} is-current{% endif %}" href="{{ routes.all_products_collection_url }}"{% if collection.handle == 'all' %} aria-current="page"{% endif %}>
+          <span>{{ 'sections.header.shop_all' | t }}</span>
+        </a>
+      </li>
+      {%- assign fallback_collection = collections['home-organisation'] -%}
+      {%- if fallback_collection != blank -%}
+        <li><a class="gy-collection-categories__link focus-inset{% if collection.handle == fallback_collection.handle %} is-current{% endif %}" href="{{ fallback_collection.url }}"{% if collection.handle == fallback_collection.handle %} aria-current="page"{% endif %}>{{ fallback_collection.title | escape }}</a></li>
+      {%- endif -%}
+      {%- assign fallback_collection = collections['office-desk-essentials'] -%}
+      {%- if fallback_collection != blank -%}
+        <li><a class="gy-collection-categories__link focus-inset{% if collection.handle == fallback_collection.handle %} is-current{% endif %}" href="{{ fallback_collection.url }}"{% if collection.handle == fallback_collection.handle %} aria-current="page"{% endif %}>{{ fallback_collection.title | escape }}</a></li>
+      {%- endif -%}
+      {%- assign fallback_collection = collections['kitchen-storage'] -%}
+      {%- if fallback_collection != blank -%}
+        <li><a class="gy-collection-categories__link focus-inset{% if collection.handle == fallback_collection.handle %} is-current{% endif %}" href="{{ fallback_collection.url }}"{% if collection.handle == fallback_collection.handle %} aria-current="page"{% endif %}>{{ fallback_collection.title | escape }}</a></li>
+      {%- endif -%}
+      {%- assign fallback_collection = collections['lifestyle'] -%}
+      {%- if fallback_collection != blank -%}
+        <li><a class="gy-collection-categories__link focus-inset{% if collection.handle == fallback_collection.handle %} is-current{% endif %}" href="{{ fallback_collection.url }}"{% if collection.handle == fallback_collection.handle %} aria-current="page"{% endif %}>{{ fallback_collection.title | escape }}</a></li>
+      {%- endif -%}
+      {%- assign fallback_collection = collections['travel'] -%}
+      {%- if fallback_collection != blank -%}
+        <li><a class="gy-collection-categories__link focus-inset{% if collection.handle == fallback_collection.handle %} is-current{% endif %}" href="{{ fallback_collection.url }}"{% if collection.handle == fallback_collection.handle %} aria-current="page"{% endif %}>{{ fallback_collection.title | escape }}</a></li>
+      {%- endif -%}
+      {%- assign fallback_collection = collections['tech-accessories'] -%}
+      {%- if fallback_collection != blank -%}
+        <li><a class="gy-collection-categories__link focus-inset{% if collection.handle == fallback_collection.handle %} is-current{% endif %}" href="{{ fallback_collection.url }}"{% if collection.handle == fallback_collection.handle %} aria-current="page"{% endif %}>{{ fallback_collection.title | escape }}</a></li>
+      {%- endif -%}
+    {%- endif -%}
+  </ul>
+</nav>

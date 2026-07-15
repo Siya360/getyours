@@ -1,0 +1,3 @@
+get_yours_sku,shopify_product,shopify_product_id,shopify_variant,shopify_variant_id,category_code,product_sequence,variant_code,lifecycle_status,mapping_status,unique_check,assigned_date,retired_date,notes
+GY-TST-0001,Desk Cable Organiser,gid://shopify/Product/7678245634151,Default Title,gid://shopify/ProductVariant/44197141446759,TST,0001,,TEST ONLY,TEST ONLY,UNIQUE,2026-07-15,,Existing password-protected test product; no supplier or launch approval implied.
+GY-TST-0002,Sleek Metal Tablet Stand,gid://shopify/Product/7678245601383,Default Title,gid://shopify/ProductVariant/44197141413991,TST,0002,,TEST ONLY,TEST ONLY,UNIQUE,2026-07-15,,Existing password-protected test product; no supplier or launch approval implied.

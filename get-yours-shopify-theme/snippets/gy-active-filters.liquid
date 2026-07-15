@@ -1,0 +1,63 @@
+{% doc %}
+  Renders active Shopify filter removal controls.
+
+  @param {collection} results - Current collection results.
+
+  @example
+  {% render 'gy-active-filters', results: collection %}
+{% enddoc %}
+
+{%- liquid
+  assign active_filter_count = 0
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  assign clear_url = results.url
+  if clear_url == blank
+    assign clear_url = results.url | default: routes.all_products_collection_url
+  endif
+  if sort_by != results.default_sort_by
+    assign encoded_sort = sort_by | url_encode
+    assign clear_url = clear_url | append: '?sort_by=' | append: encoded_sort
+  endif
+
+  for filter in results.filters
+    assign active_filter_count = active_filter_count | plus: filter.active_values.size
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign active_filter_count = active_filter_count | plus: 1
+      endif
+    endif
+  endfor
+-%}
+
+{%- if active_filter_count > 0 -%}
+  <div class="gy-active-filters" aria-label="{{ 'sections.gy_collection.active_filters' | t }}">
+    <div class="gy-active-filters__chips">
+      {%- for filter in results.filters -%}
+        {%- for value in filter.active_values -%}
+          <facet-remove>
+            <a class="gy-active-filter focus-inset" href="{{ value.url_to_remove }}">
+              <span>{{ filter.label | escape }}: {{ value.label | escape }}</span>
+              <span class="svg-wrapper" aria-hidden="true">{{- 'icon-close-small.svg' | inline_asset_content -}}</span>
+              <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+            </a>
+          </facet-remove>
+        {%- endfor -%}
+
+        {%- if filter.type == 'price_range' -%}
+          {%- assign minimum = filter.min_value.value -%}
+          {%- assign maximum = filter.max_value.value -%}
+          {%- if minimum != null or maximum != null -%}
+            <facet-remove>
+              <a class="gy-active-filter focus-inset" href="{{ filter.url_to_remove }}">
+                <span>{{ minimum | default: 0 | money }} – {{ maximum | default: filter.range_max | money }}</span>
+                <span class="svg-wrapper" aria-hidden="true">{{- 'icon-close-small.svg' | inline_asset_content -}}</span>
+                <span class="visually-hidden">{{ 'products.facets.clear_filter' | t }}</span>
+              </a>
+            </facet-remove>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <facet-remove><a class="gy-active-filters__clear focus-inset" href="{{ clear_url }}">{{ 'products.facets.clear_all' | t }}</a></facet-remove>
+  </div>
+{%- endif -%}

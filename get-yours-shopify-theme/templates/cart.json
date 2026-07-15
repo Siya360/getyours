@@ -1,0 +1,38 @@
+{
+  "sections": {
+    "shopping-cart": {
+      "type": "gy-shopping-cart",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      },
+      "blocks": {
+        "subtotal": {
+          "type": "subtotal",
+          "settings": {
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {
+          }
+        }
+      },
+      "block_order": [
+        "subtotal",
+        "buttons"
+      ]
+    },
+    "cart-recommendations": {
+      "type": "gy-cart-recommendations",
+      "settings": {
+        "heading": "You May Also Like"
+      }
+    }
+  },
+  "order": [
+    "shopping-cart",
+    "cart-recommendations"
+  ]
+}

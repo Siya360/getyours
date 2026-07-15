@@ -1,0 +1,227 @@
+{%- if section.settings.show_quick_add -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+{{ 'component-facets.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'gy-collection.js' | asset_url }}" defer="defer"></script>
+
+<collection-component
+  view-event-payload="{{ collection | standard_event_data: 'view' | escape }}"
+  data-collection-id="{{ collection.id }}"
+>
+  <div class="gy-collection-page color-{{ section.settings.color_scheme }}">
+    <div class="page-width">
+      {% render 'gy-collection-breadcrumbs', collection: collection %}
+
+      <header class="gy-collection-header">
+        <h1 class="gy-collection-header__title">{{ collection.title | escape }}</h1>
+        {%- if section.settings.show_collection_description and collection.description != blank -%}
+          <div class="gy-collection-header__description rte">{{ collection.description }}</div>
+        {%- endif -%}
+      </header>
+
+      {%- paginate collection.products by section.settings.products_per_page -%}
+        {%- liquid
+          assign visible_start = paginate.current_offset | plus: 1
+          assign visible_end = paginate.current_offset | plus: collection.products.size
+          if paginate.items == 0
+            assign visible_start = 0
+            assign visible_end = 0
+          endif
+
+          assign active_filter_count = 0
+          assign current_sort = collection.sort_by | default: collection.default_sort_by
+          assign clear_filters_url = collection.url
+          if current_sort != collection.default_sort_by
+            assign encoded_sort = current_sort | url_encode
+            assign clear_filters_url = clear_filters_url | append: '?sort_by=' | append: encoded_sort
+          endif
+          for filter in collection.filters
+            assign active_filter_count = active_filter_count | plus: filter.active_values.size
+            if filter.type == 'price_range'
+              if filter.min_value.value != null or filter.max_value.value != null
+                assign active_filter_count = active_filter_count | plus: 1
+              endif
+            endif
+          endfor
+        -%}
+
+        <div class="gy-collection-layout">
+          <aside class="gy-collection-sidebar" id="main-collection-filters" aria-labelledby="GyCollectionFiltersTitle" data-id="{{ section.id }}">
+            <div class="gy-collection-sidebar__card">
+              <div class="gy-collection-sidebar__header">
+                <h2 id="GyCollectionFiltersTitle">{{ 'sections.gy_collection.filters' | t }}</h2>
+                <facet-remove data-gy-sidebar-clear{% if active_filter_count == 0 %} hidden{% endif %}>
+                  <a class="gy-collection-sidebar__clear focus-inset" href="{{ clear_filters_url }}">{{ 'products.facets.clear_all' | t }}</a>
+                </facet-remove>
+              </div>
+              {% render 'gy-collection-categories',
+                menu: section.settings.category_navigation_menu,
+                collection: collection,
+                modifier: 'desktop'
+              %}
+              {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+                {% render 'facets',
+                  results: collection,
+                  enable_filtering: section.settings.enable_filtering,
+                  enable_sorting: false,
+                  filter_type: 'vertical',
+                  paginate: paginate,
+                  tablet_drawer: true,
+                  category_menu: section.settings.category_navigation_menu,
+                  current_collection: collection,
+                  hide_product_count: true
+                %}
+              {%- endif -%}
+            </div>
+          </aside>
+
+          <div class="product-grid-container gy-collection-main" id="ProductGridContainer">
+            <div class="collection gy-collection-results">
+              <div class="loading-overlay gradient"></div>
+
+              {% render 'gy-collection-toolbar',
+                results: collection,
+                section: section,
+                first: visible_start,
+                last: visible_end,
+                total: paginate.items
+              %}
+
+              {% render 'gy-active-filters', results: collection %}
+
+              {%- if collection.products.size > 0 -%}
+                <ul
+                  id="product-grid"
+                  class="gy-collection-products gy-collection-products--grid gy-collection-products--desktop-{{ section.settings.columns_desktop }} gy-collection-products--mobile-{{ section.settings.columns_mobile }}"
+                  data-id="{{ section.id }}"
+                  data-collection-view="grid"
+                  role="list"
+                >
+                  {%- assign eager_product_limit = section.settings.columns_desktop | plus: 0 -%}
+                  {%- for product in collection.products -%}
+                    {%- assign lazy_load = true -%}
+                    {%- if forloop.index <= eager_product_limit -%}
+                      {%- assign lazy_load = false -%}
+                    {%- endif -%}
+                    <li>
+                      {% render 'gy-product-card',
+                        product: product,
+                        section_id: section.id,
+                        context: 'collection',
+                        layout: 'grid',
+                        show_availability: section.settings.show_availability,
+                        show_quick_add: section.settings.show_quick_add,
+                        lazy_load: lazy_load
+                      %}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+
+                {% render 'gy-pagination', paginate: paginate %}
+              {%- else -%}
+                <div class="gy-collection-empty" id="product-grid" data-id="{{ section.id }}">
+                  {%- if collection.all_products_count > 0 -%}
+                    <h2>{{ 'sections.gy_collection.no_filter_results' | t }}</h2>
+                    <p>{{ 'sections.gy_collection.no_filter_results_text' | t }}</p>
+                    <a class="button button--primary" href="{{ clear_filters_url }}">{{ 'sections.gy_collection.clear_filters' | t }}</a>
+                  {%- else -%}
+                    <h2>{{ 'sections.gy_collection.no_products' | t }}</h2>
+                    <p>{{ 'sections.gy_collection.no_products_text' | t }}</p>
+                    <a class="button button--primary" href="{{ routes.collections_url }}">{{ 'sections.gy_collection.all_collections' | t }}</a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </div>
+        </div>
+      {%- endpaginate -%}
+    </div>
+  </div>
+</collection-component>
+
+{% schema %}
+{
+  "name": "Get Yours collection",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "category_navigation_menu",
+      "label": "Category navigation menu"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 6,
+      "max": 24,
+      "step": 3,
+      "default": 12,
+      "label": "Products per page"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "label": "Enable filtering",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "label": "Enable sorting",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_view_toggle",
+      "label": "Enable grid and list views",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_availability",
+      "label": "Show availability",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "label": "Show quick add",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "label": "Show collection description",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "2", "label": "2 columns" },
+        { "value": "3", "label": "3 columns" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile columns",
+      "options": [
+        { "value": "1", "label": "1 column" },
+        { "value": "2", "label": "2 columns" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

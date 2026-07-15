@@ -1,0 +1,156 @@
+<script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+<script src="{{ 'gy-recommendations.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign source_product = cart.items.first.product
+  assign fallback_collection = settings.cart_recommendation_collection
+  assign cart_product_ids = '|'
+  for cart_item in cart.items
+    assign cart_product_token = cart_item.product.id | prepend: '|' | append: '|'
+    assign cart_product_ids = cart_product_ids | append: cart_product_token
+  endfor
+
+  assign valid_count = 0
+  assign counted_product_ids = '|'
+  if recommendations.performed and recommendations.products_count > 0
+    for recommendation in recommendations.products
+      assign recommendation_token = recommendation.id | prepend: '|' | append: '|'
+      unless cart_product_ids contains recommendation_token or counted_product_ids contains recommendation_token
+        assign counted_product_ids = counted_product_ids | append: recommendation_token
+        assign valid_count = valid_count | plus: 1
+      endunless
+      if valid_count == 8
+        break
+      endif
+    endfor
+  endif
+
+  if valid_count < 8 and fallback_collection != blank
+    for fallback_product in fallback_collection.products
+      assign fallback_token = fallback_product.id | prepend: '|' | append: '|'
+      unless cart_product_ids contains fallback_token or counted_product_ids contains fallback_token
+        assign counted_product_ids = counted_product_ids | append: fallback_token
+        assign valid_count = valid_count | plus: 1
+      endunless
+      if valid_count == 8
+        break
+      endif
+    endfor
+  endif
+-%}
+
+{%- if source_product != blank -%}
+  <product-recommendations
+    id="gy-cart-recommendations"
+    class="gy-cart-recommendations"
+    data-id="{{ section.id }}"
+    data-section-id="{{ section.id }}"
+    data-product-id="{{ source_product.id }}"
+    data-url="{{ routes.product_recommendations_url }}?limit=10&intent=related"
+  >
+{%- else -%}
+  <div id="gy-cart-recommendations" class="gy-cart-recommendations" data-id="{{ section.id }}">
+{%- endif -%}
+  {%- if settings.show_cart_recommendations and valid_count > 0 -%}
+    <gy-recommendation-carousel class="gy-product-recommendations__surface">
+      <div class="gy-product-recommendations__heading">
+        <h2>{{ section.settings.heading | escape }}</h2>
+        <div class="gy-product-recommendations__controls" data-gy-recommendation-controls hidden>
+          <button
+            class="gy-product-recommendations__control"
+            type="button"
+            aria-label="{{ 'sections.gy_product.previous_related' | t }}"
+            data-gy-recommendation-previous
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            class="gy-product-recommendations__control"
+            type="button"
+            aria-label="{{ 'sections.gy_product.next_related' | t }}"
+            data-gy-recommendation-next
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div
+        class="gy-product-recommendations__viewport"
+        role="region"
+        aria-label="{{ 'sections.gy_product.related_carousel' | t }}"
+        tabindex="0"
+        data-gy-recommendation-viewport
+      >
+        <ul class="gy-product-recommendations__track" role="list">
+        {%- assign rendered_count = 0 -%}
+        {%- assign rendered_product_ids = '|' -%}
+        {%- if recommendations.performed and recommendations.products_count > 0 -%}
+          {%- for recommendation in recommendations.products -%}
+            {%- capture recommendation_token -%}|{{ recommendation.id }}|{%- endcapture -%}
+            {%- unless cart_product_ids contains recommendation_token or rendered_product_ids contains recommendation_token -%}
+              <li>
+                {% render 'gy-product-card',
+                  product: recommendation,
+                  section_id: section.id,
+                  show_availability: true,
+                  show_quick_add: true,
+                  context: 'cart-recommendation',
+                  layout: 'grid',
+                  lazy_load: true
+                %}
+              </li>
+              {%- assign rendered_product_ids = rendered_product_ids | append: recommendation_token -%}
+              {%- assign rendered_count = rendered_count | plus: 1 -%}
+            {%- endunless -%}
+            {%- if rendered_count == 8 -%}{%- break -%}{%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if rendered_count < 8 and fallback_collection != blank -%}
+          {%- for fallback_product in fallback_collection.products -%}
+            {%- capture fallback_token -%}|{{ fallback_product.id }}|{%- endcapture -%}
+            {%- unless cart_product_ids contains fallback_token or rendered_product_ids contains fallback_token -%}
+              <li>
+                {% render 'gy-product-card',
+                  product: fallback_product,
+                  section_id: section.id,
+                  show_availability: true,
+                  show_quick_add: true,
+                  context: 'cart-recommendation',
+                  layout: 'grid',
+                  lazy_load: true
+                %}
+              </li>
+              {%- assign rendered_product_ids = rendered_product_ids | append: fallback_token -%}
+              {%- assign rendered_count = rendered_count | plus: 1 -%}
+            {%- endunless -%}
+            {%- if rendered_count == 8 -%}{%- break -%}{%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        </ul>
+      </div>
+    </gy-recommendation-carousel>
+  {%- endif -%}
+{%- if source_product != blank -%}
+  </product-recommendations>
+{%- else -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Cart recommendations",
+  "class": "gy-cart-recommendations-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "You May Also Like"
+    }
+  ]
+}
+{% endschema %}

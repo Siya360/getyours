@@ -1,0 +1,155 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "inventory": {
+          "type": "inventory",
+          "settings": {
+            "text_style": "body",
+            "inventory_threshold": 0,
+            "show_inventory_quantity": false
+          }
+        },
+        "summary": {
+          "type": "summary",
+          "settings": {
+            "words": 30
+          }
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "secure_payments": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "secure",
+            "label": "Secure Payments",
+            "url": ""
+          }
+        },
+        "clear_delivery": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "delivery",
+            "label": "Clear Delivery",
+            "url": ""
+          }
+        },
+        "whatsapp_support": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "support",
+            "label": "WhatsApp Support",
+            "url": ""
+          }
+        },
+        "returns_information": {
+          "type": "trust_item",
+          "settings": {
+            "icon": "check",
+            "label": "Returns Information",
+            "url": ""
+          }
+        },
+        "delivery_tab": {
+          "type": "delivery_tab",
+          "settings": {
+            "content": "<p>Delivery estimates and available methods are shown during checkout and may vary by destination and product.</p>",
+            "page": ""
+          }
+        },
+        "returns_tab": {
+          "type": "returns_tab",
+          "settings": {
+            "content": "<p>Return eligibility and conditions depend on the published Get Yours returns policy.</p>",
+            "page": ""
+          }
+        },
+        "share": {
+          "type": "share",
+          "settings": {
+            "share_label": "Share"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "inventory",
+        "summary",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "secure_payments",
+        "clear_delivery",
+        "whatsapp_support",
+        "returns_information",
+        "delivery_tab",
+        "returns_tab",
+        "share"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "thumbnail_slider",
+        "mobile_thumbnails": "show",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": false,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "recommendations": {
+      "type": "gy-product-recommendations",
+      "settings": {
+        "eyebrow": "More to discover",
+        "heading": "You Might Also Like",
+        "products_to_show": 8,
+        "fallback_collection": "",
+        "padding_top": 48,
+        "padding_bottom": 64
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recommendations"
+  ]
+}
