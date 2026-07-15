@@ -227,5 +227,31 @@ Sprint 8.3 does not approve any supplier, launch SKU, retail price, shipping
 promise, PayFast payout timing or public launch. The theme and products remain
 unpublished/password protected as applicable.
 
+## Closure validation — 2026-07-15
+
+The Shopify manual-control scenarios were exercised against isolated,
+labelled Test Gateway orders:
+
+- `#1004` proved multi-item quantities and a captured partial-fulfilment state
+  before the remaining lines were completed;
+- `#1005` proved cancellation before fulfilment, refund and restock;
+- `#1006` proved a cancellation after the private simulated
+  `STOCK CHECK COMPLETE` step, without supplier order, tracking or fulfilment;
+- `#1007` proved a one-of-two unit R129 partial refund without refunding
+  shipping; and
+- `#1008` proved a full R229 item-plus-shipping refund.
+
+Order `#1002` remained read-only with its existing R179 PayFast refund still
+processing. Notification requests and actual inbox receipt are recorded
+separately in the closure evidence. The authorized Yahoo inbox verified the
+`#1004` order confirmation and `#1007` refund notification. Other destination
+inboxes remain `PENDING USER CONFIRMATION` where they were not inspected.
+
+The closure batch is documented at
+`docs/sprint-08-3-evidence/closure-batch/2026-07-15-closure-batch-results.md`.
+
+**Sprint 8.3 validates Shopify’s manual order-processing controls separately
+from PayFast provider, settlement, supplier and public-launch readiness.**
+
 > Sprint 8.3 validates the manual order-processing system only. Supplier,
 > product-margin, settlement and launch approval remain separate gates.

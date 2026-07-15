@@ -70,16 +70,16 @@ Historical source:
 | Scenario | Current result | Evidence position |
 | --- | --- | --- |
 | Successful one-item payment | Pass through Shopify Test Payment Gateway fallback | Current order `#1003`; current SKU and totals verified; this is not a PayFast pass |
-| Successful multi-item payment | Not run | Requires both current test SKUs and correct quantities |
+| Successful multi-item payment | Pass through Shopify Test Payment Gateway | `#1004`; two `GY-TST-0001`, one `GY-TST-0002`; R387 total; this is not a PayFast pass |
 | Customer cancels at PayFast | Not run | Earlier abandoned checkout did not complete a provider-level cancellation |
 | Failed payment | Partial handoff failure | Current PayFast-selected checkout returned a Shopify processing error before provider handoff; no paid order was created |
-| Pending/delayed result | Unsupported until exposed by sandbox | Do not fabricate a pending state |
+| Pending/delayed result | Unsupported in the reached current paths | Do not fabricate a pending payment or reuse `#1002`'s pending refund |
 | Duplicate submission/refresh | Partial pass | One approved fallback submission created exactly one order; refresh was not exercised |
 | Manual full fulfilment | Partial pass | Current `GY-TST-0001` was fulfilled with non-production tracking; notification request accepted but mailbox delivery unverified |
-| Manual partial fulfilment | Not run | Requires a multi-item test order |
-| Cancellation before/after simulated step | Not run | No safe current order exercised |
-| Partial refund | Not run | Must not be tested against `#1002` while its existing refund remains unresolved |
-| Full refund | Historical submission partial; terminal result unverified | Sandbox settlement and notification are not proved |
+| Manual partial fulfilment | Pass | `#1004` captured `PARTIALLY_FULFILLED` before the remaining two units were fulfilled |
+| Cancellation before/after simulated step | Pass through Shopify Test Payment Gateway | `#1005` and `#1006`; each cancelled, refunded and restocked without fulfilment |
+| Partial refund | Pass through Shopify Test Payment Gateway | `#1007`; one of two units refunded R129; `PARTIALLY_REFUNDED` |
+| Full refund | Pass through Shopify Test Payment Gateway | `#1008`; R229 item-plus-shipping refund succeeded; `#1002` remains read-only and pending |
 
 Detailed execution rows are maintained in
 `data/sprint-08-3-order-test-matrix.csv`.
@@ -139,17 +139,55 @@ record.
 Shopify accepted the notification request, but inbox delivery was not
 independently verified. No physical parcel or supplier order exists.
 
+## Read-only PayFast diagnosis
+
+Shopify Admin was re-inspected without changing configuration. Payfast remains
+active with `Test mode is on`, and Shopify states that all transactions are
+simulated. Visa, Mastercard, PayFast Instant EFT, Zapper and Payflex are
+enabled; Mobicred is disabled. Shopify displays a 2% transaction fee plus
+Payfast processing fees. The public provider link shown is
+`https://payfast.io/`; the Shopify configuration route is
+`/store/getyours-9322/settings/payments`.
+
+The store context remains South Africa, ZAR and SAST. The current PayFast
+failure occurred before provider handoff, so no provider URL, PayFast
+transaction reference, provider decline code or provider cancellation state
+was exposed. The Shopify error was: `There was an issue processing your
+payment. Try again or use a different payment method.` No order was created.
+
+At the 2026-07-15 closure inspection, `#1002` still showed
+`Refund of R179.00 is processing` and financial status `PAID`. No retry,
+cancellation, fulfilment, tag or other mutation was performed. Shopify does not
+show merchant credentials or provider callback/notification URLs on the
+inspected Payfast page; those fields are therefore not recorded or inferred.
+
+## Closure-batch Shopify controls
+
+The separate Test Gateway closure batch is documented in
+`docs/sprint-08-3-evidence/closure-batch/2026-07-15-closure-batch-results.md`.
+It proves the Shopify manual controls without converting any result into a
+PayFast provider, settlement or payout pass.
+
 ## Current decision
 
-Sprint 8.3 still does not pass its full technical gate. Current-SKU checkout
-and a labelled manual full-fulfilment path are now proven through Shopify's
-test gateway and validated Admin API fallback. PayFast provider handoff,
-multi-item and partial fulfilment, cancellation, mailbox receipt, and supported
-PayFast failure or pending states remain unverified, not run or unsupported.
+Sprint 8.3's Shopify manual-control gate now passes for multi-item checkout,
+quantity preservation, partial and final fulfilment, cancellation before and
+after a simulated internal step, restock, partial refund and full refund. The
+order-confirmation and partial-refund emails were verified directly in the
+authorized Yahoo inbox. Fulfilment, cancellation and full-refund inbox receipts
+remain `PENDING USER CONFIRMATION` where the destination inbox was not
+independently verified.
+
+PayFast provider handoff remains failed before provider redirect. A supported
+pending-payment state and provider cancellation were not exposed, and PayFast
+settlement, payout timing and production reliability remain unverified.
 
 The refund on `#1002` must not be retried. PayFast settlement and bank payout
 timing remain `UNVERIFIED`, and the zero-founder-float condition continues to
 block public launch.
+
+**Sprint 8.3 validates Shopify’s manual order-processing controls separately
+from PayFast provider, settlement, supplier and public-launch readiness.**
 
 > Sprint 8.3 validates the manual order-processing system only. Supplier,
 > product-margin, settlement and launch approval remain separate gates.
