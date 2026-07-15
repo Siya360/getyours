@@ -36,3 +36,17 @@ Current inventory includes CJ and factory inventory as displayed; it is not a st
 ## Approval consequence
 
 Supplier listing, variant, inventory and route evidence now pass. The eight products are rejected because verified freight makes the price and contribution outcome unacceptable. The unresolved tracking field is an additional risk, but it is not being used to disguise the confirmed economics failure.
+
+## Sourcing decision after Sprint 8.1
+
+The South African launch model now prioritises local direct dispatch, followed
+by manual reseller ordering and, only after demand is demonstrated, tiny
+consolidated stock batches. CJ China-to-South-Africa single-item fulfilment is
+removed from the launch model. CJ may be reconsidered later for international
+markets as a separate expansion decision with separate route economics.
+
+Sprint 8.2 therefore validates local suppliers and domestic delivery. A CJ
+listing is not launch-eligible without local stock or consolidated inbound
+freight; attractive product pricing alone is insufficient. See
+`docs/sprint-08-2-local-supplier-validation.md` for the operating hierarchy,
+approval gate and current evidence position.
